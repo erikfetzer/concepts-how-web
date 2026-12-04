@@ -31,6 +31,8 @@ A static site with no build step. Every page is a self-contained HTML file.
 | Radio & wireless | `wireless.html` | Log-scale radio spectrum explorer with wavelength and antenna size, Wi-Fi wall heat map at 2.4/5/28 GHz, range vs speed comparison (NFC to GPS), ASK/FSK/PSK and QAM constellation with noise, GPS-style trilateration with timing error |
 | Speed of light | `lightspeed.html` | Light-time race to the Moon, planets, Voyager 1 (live one-light-day countdown) and galaxies vs car/jet/Parker probe, Fizeau toothed-wheel measurement, look-back time for sky objects, light-clock time dilation with Proxima trip, refractive-index slow light |
 | Correlation vs causation | `correlation.html` | Draggable scatter plot with live r and best-fit line, spurious correlations from random walks (with differencing), ice-cream/shark confounder with temperature stratification, cause/reverse/confounder/chance quiz, observational study vs randomised trial simulator |
+| Maths equations | `equations.html` | Twelve animated equation cards: Pythagoras (slider), circle area by slicing, π wheel, Euler’s identity, sine from a circle, Fibonacci squares and golden spiral, triangular numbers, geometric series, quadratic formula (slider), e via compound interest (slider), Euler’s polyhedron formula, Galton board bell curve |
+| Physics laws | `physics.html` | Thirteen animated law cards: F = ma, falling on four planets, inverse-square orbit, pendulum, Hooke spring, energy in a half-pipe, momentum collision, Ohm circuit, v = fλ, Snell refraction, ideal gas, entropy mixing, E = mc² with household-electricity comparison |
 
 ## Spanish
 

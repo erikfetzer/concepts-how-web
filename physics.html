@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Consent Mode v2: everything denied until the visitor accepts -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+try{if(localStorage.getItem('consent')==='granted')gtag('consent','update',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'})}catch(e){}</script>
+<script src="consent.js" defer></script>
+<!-- Google Analytics 4 (respects the consent settings above) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1EL2GJW0J3"></script>
+<script>gtag('js',new Date());gtag('config','G-1EL2GJW0J3');</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T9P7XFHH');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8">
+<style>@media (max-width:1180px){.js .site a.nl{display:none}}@media (max-width:640px){.js .site .wrap:has(a.nl)>.ctl{display:none}}</style>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="theme.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics laws · concepts.how</title>
+<meta name="description" content="F = ma, gravity, pendulums, springs, energy and momentum, Ohm’s law, waves, refraction, gases, entropy and E = mc², each shown with a live animation.">
+<link rel="alternate" hreflang="en" href="https://concepts.how/physics">
+<link rel="alternate" hreflang="es" href="https://concepts.how/es/physics">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="concepts.how">
+<meta property="og:title" content="Physics laws · concepts.how">
+<meta property="og:description" content="F = ma, gravity, pendulums, springs, energy and momentum, Ohm’s law, waves, refraction, gases, entropy and E = mc², each shown with a live animation.">
+<meta property="og:url" content="https://concepts.how/physics">
+<meta property="og:image" content="https://concepts.how/og.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="concepts.how — how they work. Interactive explainers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Physics laws · concepts.how">
+<meta name="twitter:description" content="F = ma, gravity, pendulums, springs, energy and momentum, Ohm’s law, waves, refraction, gases, entropy and E = mc², each shown with a live animation.">
+<meta name="twitter:image" content="https://concepts.how/og.png?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --paper:#F3F5F8; --card:#FFFFFF; --ink:#0E1A2B; --muted:#596579; --line:#D3DAE3;
+  --accent:#1D47F0; --accent-ink:#FFFFFF; --accent-soft:#E4EAFE;
+  --hot:#E4572E; --gold:#D99A0B; --good:#1E8A5A;
+  --display:"Syne","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0A0F17; --card:#111925; --ink:#E7EDF6; --muted:#97A3B6; --line:#243246;
+  --accent:#7E9CFF; --accent-ink:#0A0F17; --accent-soft:#18244A; --hot:#FF7A55; --gold:#F2B134; --good:#4CC38A; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#0A0F17; --card:#111925; --ink:#E7EDF6; --muted:#97A3B6; --line:#243246;
+  --accent:#7E9CFF; --accent-ink:#0A0F17; --accent-soft:#18244A; --hot:#FF7A55; --gold:#F2B134; --good:#4CC38A; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;max-width:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+a{color:var(--accent)}
+.site{border-bottom:1px solid var(--line);background:var(--paper)}
+.site .wrap{display:flex;align-items:center;gap:18px;min-height:52px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.045em;color:var(--ink);text-decoration:none;margin-right:auto}
+.site a.nl{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 0;border-bottom:2px solid transparent}
+.site a.nl:hover{color:var(--ink)}
+.site a.nl[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+/* logarithmic rule: decades of ticks */
+.rule{height:12px;opacity:.5;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 30px,var(--ink) 30px 31px,transparent 31px 48px,var(--ink) 48px 49px,transparent 49px 60px,var(--ink) 60px 61px,transparent 61px 68px,var(--ink) 68px 69px,transparent 69px 100px) bottom/100% 7px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 100px) bottom/100% 12px no-repeat}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.eyebrow b{color:var(--accent);font-weight:600}
+.hero{padding:clamp(24px,4vw,44px) 0 6px}
+.hero h1{font-size:clamp(40px,6.6vw,86px);font-weight:800;letter-spacing:-.035em;margin:12px 0 14px;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{max-width:66ch;color:var(--muted);font-size:17px;margin:0}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.jump a{font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}
+.jump a:hover{border-color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:start;margin-top:22px}
+.cv{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+.pill:hover{border-color:var(--accent)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;min-height:40px;font-weight:500}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px}
+.sl label{display:flex;justify-content:space-between;font-size:14px}
+.sl label span{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.stack{display:grid;gap:14px}
+.callout{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:14px}
+.callout>b:first-child{display:block;margin-bottom:2px}
+.ro{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.ro .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ro .v{font-family:var(--mono);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.big{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.05}
+.obj{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper)}
+.obj .nm{font-family:var(--display);font-size:24px;font-weight:700}
+.obj .sz{font-family:var(--mono);font-size:15px;color:var(--accent);margin:2px 0 6px}
+.obj p{margin:0;font-size:14px}
+section.block{padding-top:clamp(48px,6vw,80px);scroll-margin-top:20px}
+.shead{display:grid;gap:8px;margin-bottom:6px;max-width:74ch}
+.shead h2{font-size:clamp(28px,3.8vw,44px);font-weight:700;letter-spacing:-.02em}
+.shead p{margin:0;color:var(--muted)}
+.cal{margin-top:22px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.mo{position:relative;height:74px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.mo span{position:absolute;left:6px;top:4px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mk{position:absolute;bottom:6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--accent);border:2px solid var(--card);cursor:pointer;padding:0}
+.mk.on{background:var(--hot);transform:scale(1.35)}
+.dec31{margin-top:10px;position:relative;height:56px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.dec31 .lb{position:absolute;left:8px;top:4px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.evlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:8px;margin-top:14px}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.ev:hover,.ev.on{border-color:var(--hot)}
+.ev .d{font-family:var(--mono);font-size:12px;color:var(--hot);grid-row:span 2;align-self:start;min-width:70px;padding-top:2px}
+.ev .t{font-weight:600;font-size:14px}
+.ev .a{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px;margin-top:22px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
+.pc .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pc h3{font-size:21px;font-weight:700}
+.pc .yr{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.pc .stat{font-family:var(--mono);font-size:13px;color:var(--hot)}
+.pc p{margin:0;font-size:14.5px}
+.pie{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:6px}
+.pie i{display:block;height:100%}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;padding-bottom:40px;color:var(--muted);font-size:13px}
+footer ul{padding-left:18px;margin:6px 0 0}
+@media (max-width:960px){.demo{grid-template-columns:1fr}}
+@media (max-width:600px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* game theory */
+.mx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:14px}
+.mx .h{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.mx .h.r{justify-content:flex-start;text-align:left}
+.mx .c{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:12px 8px;display:grid;place-items:center;gap:2px;text-align:center;min-height:84px;position:relative;transition:border-color .2s,background .2s}
+.mx .c.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card));box-shadow:0 0 0 2px var(--gold) inset}
+.mx .c .pp{font-family:var(--display);font-size:clamp(20px,2.6vw,28px);font-weight:700;line-height:1}
+.mx .c small{font-size:12px;color:var(--muted)}
+.you{color:var(--accent)}.them{color:var(--hot)}
+.dots{display:flex;gap:4px;flex-wrap:wrap;min-height:18px}
+.dot{width:16px;height:16px;border-radius:50%;display:inline-block}
+.dot.C{background:var(--accent)}.dot.D{background:var(--hot)}
+.dot.e{border:1.5px dashed var(--line)}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mvbtn{flex:1;min-height:52px;font-size:16px}
+.mvbtn.d{background:var(--hot);border-color:var(--hot);color:#fff}
+.mvbtn.d:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sq{width:100%;max-width:560px;aspect-ratio:1;display:block;border-radius:10px;border:1px solid var(--line);background:var(--paper);margin:0 auto;image-rendering:pixelated}
+.nx{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+.nx .h{font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;overflow-wrap:anywhere}
+.nx .h.r{justify-content:flex-start;text-align:left}
+.nx .h.col{color:var(--hot)}.nx .h.row{color:var(--accent)}
+.nx .c{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;position:relative}
+.nx .c.ne{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:color-mix(in srgb,var(--gold) 12%,var(--card))}
+.nx input{width:100%;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:6px 4px;text-align:center;font-family:var(--mono);font-size:15px;font-weight:600}
+.nx input.a{color:var(--accent)}.nx input.b{color:var(--hot)}
+.nx input.br{border-color:currentColor;box-shadow:0 0 0 1px currentColor inset}
+.nx .tag{position:absolute;top:-9px;right:8px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;background:var(--gold);color:#111;border-radius:4px;padding:1px 5px}
+.bigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mono{font-family:var(--mono)}
+select{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px;max-width:100%;min-width:0}
+@media (max-width:520px){.bigs{grid-template-columns:1fr 1fr}.mx .c{min-height:70px;padding:8px 4px}}
+/* logic */
+.tf{font-family:var(--mono);font-weight:600}
+.tf.t{color:var(--good)}.tf.f{color:var(--hot)}
+.tog{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;background:var(--card);cursor:pointer;font:inherit;color:inherit;min-height:40px}
+.tog b{font-family:var(--mono);font-size:15px}
+.tog span{font-family:var(--mono);font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--hot);color:#fff;min-width:54px;text-align:center}
+.tog[aria-pressed="true"] span{background:var(--good)}
+.opgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.opb{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 4px;cursor:pointer;font:inherit;color:inherit;display:grid;gap:2px;justify-items:center;min-height:58px}
+.opb b{font-family:var(--mono);font-size:20px;line-height:1}
+.opb small{font-size:11px;color:var(--muted);text-align:center}
+.opb[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.mini{border-collapse:collapse;width:100%;font-size:14px}
+.mini th,.mini td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+.mini th{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500}
+.mini tr.on td{background:var(--accent-soft)}
+.scrollx{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.tt{border-collapse:collapse;font-family:var(--mono);font-size:14px;width:100%}
+.tt th{position:sticky;top:0;background:var(--card);font-weight:600;font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tt td{padding:5px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.tt th.res,.tt td.res{background:var(--accent-soft)}
+.tt th.v,.tt td.v{border-right:1px solid var(--line)}
+.tt tr.bad td{background:color-mix(in srgb,var(--hot) 14%,transparent)}
+.tt tr.good td{background:color-mix(in srgb,var(--good) 12%,transparent)}
+.inp{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;font-family:var(--mono);font-size:16px}
+.inp.err{border-color:var(--hot)}
+textarea.inp{resize:vertical;min-height:84px;line-height:1.5}
+.keys{display:flex;flex-wrap:wrap;gap:4px}
+.keys button{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:40px;min-height:38px;font-family:var(--mono);font-size:16px;cursor:pointer}
+.keys button:hover{border-color:var(--accent)}
+.verdict{font-family:var(--display);font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.1}
+.verdict.ok{color:var(--good)}.verdict.no{color:var(--hot)}
+.steps{display:grid;gap:8px;counter-reset:st;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:14.5px;animation:fin .35s ease}
+.steps li::before{content:counter(st);font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.steps li.qed{border-color:var(--good)}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.gate svg{width:100%;height:auto;display:block}
+.people{display:flex;gap:10px;flex-wrap:wrap}
+.who{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px;cursor:pointer;font:inherit;color:inherit;display:grid;justify-items:center;gap:4px;min-width:92px}
+.who .face{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;background:var(--paper);border:2px dashed var(--line)}
+.who.k .face{background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent)}
+.who.v .face{background:var(--hot);color:#fff;border:2px solid var(--hot)}
+.who small{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.say{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:14.5px}
+.say .sp{font-family:var(--display);font-weight:800}
+.say .ck{font-family:var(--mono);font-size:12px;font-weight:600}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px;margin-top:14px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.fc .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fc h3{font-size:19px;font-weight:700}
+.fc .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.fc p{margin:0;font-size:14px}
+.fc .ex{border-left:3px solid var(--line);padding-left:10px;color:var(--muted);font-style:italic}
+.qopt{display:grid;gap:6px}
+.qopt button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.qopt button:hover{border-color:var(--accent)}
+.qopt button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}
+.qopt button.wrong{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 12%,var(--card))}
+.qtext{font-size:17px;font-style:italic;border-left:3px solid var(--accent);padding-left:12px;margin:0}
+.search{width:100%;min-width:0;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:9px 14px;font:inherit}
+.row2{display:flex;flex-wrap:wrap;gap:8px}
+.ghostb{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.ghostb[aria-pressed=true]{border-color:var(--accent)!important;color:var(--accent)!important}
+.k2{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.note{margin:0;color:var(--muted);font-size:14px;line-height:1.5}.note b{color:var(--ink)}
+.wrapseg{flex-wrap:wrap}
+.txt{width:100%;box-sizing:border-box;font:500 15px var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.v.sm{font-size:14px;line-height:1.35;word-break:break-word}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.eqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px}
+.eqc{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:90px}
+.eqc .eqtop{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted)}
+.eqc h3{margin:0;font-family:var(--display);font-size:22px;letter-spacing:-.02em}
+.formula{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;font-size:clamp(24px,4.4vw,32px);line-height:1.3;padding:10px 14px;border-radius:14px;background:var(--accent-soft);text-align:center;overflow-x:auto;white-space:nowrap}
+.formula i{font-style:italic}.formula sup{font-size:.6em}.formula sub{font-size:.6em}
+.formula .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;margin:0 .1em}.formula .frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.formula .rad{font-family:-apple-system,"Segoe UI","DejaVu Sans",sans-serif;font-style:normal;font-size:.9em;margin-right:.02em}
+.eqc .cv{border-radius:14px;background:var(--paper)}
+.eqc .out{font:600 14px var(--mono);min-height:1.4em;color:var(--ink)}
+.eqc p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
+.vars{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.vars .sym{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:16px;color:var(--ink);margin-right:2px}
+</style>
+
+<style>.sitefoot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:nowrap;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:13px;color:var(--muted)}.sitefoot:only-child{border-top:0;margin-top:0;padding-top:0}.sitefoot b{color:var(--ink);font-weight:600}.sitefoot>span{white-space:nowrap}.sitefoot a{color:inherit;text-decoration:underline;text-underline-offset:2px}.sitefoot a:hover{color:var(--accent)}@media (max-width:640px){.sitefoot .sf-t{display:none}}@media (max-width:400px){.sitefoot{font-size:12px;gap:8px}}@media (max-width:350px){.sitefoot{font-size:11px}}</style>  <script defer src="/_vercel/insights/script.js"></script>
+<style>.lp{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.lp a{display:grid;place-items:center;min-width:34px;height:32px;padding:0 8px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-decoration:none;border:0}.lp a:hover{color:var(--ink)}.lp a[aria-current=true]{background:var(--ink);color:var(--paper)}.lp a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ctl{display:inline-flex;gap:8px;align-items:center}@media (max-width:640px){.site .ctl{margin-left:auto}.site .wrap{row-gap:4px;padding-bottom:8px}}</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T9P7XFHH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav class="site" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="concepts.how home">concepts<span style="color:var(--accent)">.</span>how</a>
+    <a class="nl" href="units.html">Units</a>
+    <a class="nl" href="voting.html">Voting</a>
+    <a class="nl" href="time.html">Time</a>
+    <a class="nl" href="blockchain.html">Blockchain</a>
+    <a class="nl" href="quantum.html">Quantum</a>
+    <a class="nl" href="dimensions.html">Dimensions</a>
+    <a class="nl" href="universe.html">Universe</a>
+    <a class="nl" href="gametheory.html">Game theory</a>
+    <a class="nl" href="logic.html">Logic</a>
+    <a class="nl" href="probability.html">Probability</a>
+    <a class="nl" href="correlation.html">Correlation</a>
+    <a class="nl" href="equations.html">Maths equations</a>
+    <a class="nl" href="codes.html">Codes</a>
+    <a class="nl" href="infinity.html">Infinity</a>
+    <a class="nl" href="language.html">Language</a>
+    <a class="nl" href="maps.html">Maps</a>
+    <a class="nl" href="money.html">Money</a>
+    <a class="nl" href="light.html">Light & color</a>
+    <a class="nl" href="lightspeed.html">Speed of light</a>
+    <a class="nl" href="physics.html" aria-current="page">Physics laws</a>
+    <a class="nl" href="algorithms.html">Algorithms</a>
+    <a class="nl" href="mind.html">Biases & the mind</a>
+    <a class="nl" href="music.html">Music & sound</a>
+    <a class="nl" href="evolution.html">Evolution</a>
+    <a class="nl" href="internet.html">Internet</a>
+    <a class="nl" href="wireless.html">Wireless</a>
+    <span class="ctl"><span class="lp" role="group" aria-label="Language"><a href="physics.html" lang="en" hreflang="en" aria-current="true" title="English">EN</a><a href="es/physics.html" lang="es" hreflang="es" aria-current="false" title="Español">ES</a></span><span data-theme-picker></span></span>
+  </div>
+</nav>
+<div class="rule" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow"><b>Physics laws</b> · the rules everything follows</div>
+    <h1>The universe runs on <em>a few short rules.</em></h1>
+    <p class="lede">Falling apples, swinging pendulums, light bending in water and the energy hidden in mass all follow a handful of laws that fit in a line each. Each card shows one in action. Change the sliders and watch the law hold.</p>
+    <nav class="jump" aria-label="On this page"><a href="#eq-newton">F = ma</a><a href="#eq-fall">Falling</a><a href="#eq-orbit">Gravity</a><a href="#eq-pend">Pendulum</a><a href="#eq-spring">Springs</a><a href="#eq-energy">Energy</a><a href="#eq-mom">Momentum</a><a href="#eq-ohm">Ohm’s law</a><a href="#eq-wave">Waves</a><a href="#eq-snell">Refraction</a><a href="#eq-gas">PV = nRT</a><a href="#eq-entropy">Entropy</a><a href="#eq-emc">E = mc²</a></nav>
+  </header>
+  <section class="block" aria-label="Equations">
+    <div class="eqgrid">
+    <article class="eqc" data-id="newton" id="eq-newton">
+      <div class="eqtop"><span class="no">01</span><span class="tag">Newton · 1687</span></div>
+      <h3>Newton’s second law</h3>
+      <div class="formula" role="math" aria-label="F equals m a"><i>F</i> = <i>m</i><i>a</i></div>
+      <canvas class="cv" height="220" aria-label="A block on a frictionless track speeding up under a steady push"></canvas>
+      <div class="sl"><label for="newtonS">Push <span id="newtonV"></span></label><input type="range" id="newtonS" min="1" max="20" step="1" value="6"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>A force makes things speed up, and the heavier something is, the less it speeds up for the same push. Push this 2 kg block harder and its speed climbs faster. With no friction, a steady push never lets it settle at a steady speed: it keeps accelerating.</p>
+      <ul class="vars"><li><span class="sym">F</span> force, in newtons</li><li><span class="sym">m</span> mass, in kilograms</li><li><span class="sym">a</span> acceleration, in m/s²</li></ul>
+    </article>
+    <article class="eqc" data-id="fall" id="eq-fall">
+      <div class="eqtop"><span class="no">02</span><span class="tag">Galileo · 1638</span></div>
+      <h3>How things fall</h3>
+      <div class="formula" role="math" aria-label="d equals one half g t squared"><i>d</i> = ½ <i>g</i><i>t</i><sup>2</sup></div>
+      <canvas class="cv" height="260" aria-label="A ball dropping 20 metres with flashes every quarter second"></canvas>
+      <div class="sl"><label for="fallS">Planet <span id="fallV"></span></label><input type="range" id="fallS" min="0" max="3" step="1" value="2"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Without air resistance, everything falls at the same rate: a hammer and a feather landed together on the Moon in 1971. Distance grows with time squared, so the gaps between the flashes get wider. Change planet to change g, the strength of gravity.</p>
+      <ul class="vars"><li><span class="sym">d</span> distance fallen</li><li><span class="sym">g</span> gravity’s acceleration</li><li><span class="sym">t</span> time</li></ul>
+    </article>
+    <article class="eqc" data-id="orbit" id="eq-orbit">
+      <div class="eqtop"><span class="no">03</span><span class="tag">Newton · 1687</span></div>
+      <h3>Universal gravitation</h3>
+      <div class="formula" role="math" aria-label="F equals G m1 m2 over r squared"><i>F</i> = <i>G</i> <span class="frac"><span><i>m</i><sub>1</sub><i>m</i><sub>2</sub></span><span><i>r</i><sup>2</sup></span></span></div>
+      <canvas class="cv" height="260" aria-label="A planet orbiting a star on an ellipse, moving faster when closer"></canvas>
+      <div class="sl"><label for="orbitS">Starting speed <span id="orbitV"></span></label><input type="range" id="orbitS" min="0.75" max="1.25" step="0.05" value="1.15"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Every mass pulls on every other, and the pull weakens with the square of distance: twice as far, a quarter of the pull. That one rule explains falling apples, tides and orbits. Close to the star the planet is pulled harder and speeds up; far away it slows, just as Kepler noticed.</p>
+      <ul class="vars"><li><span class="sym">G</span> the gravitational constant</li><li><span class="sym">m₁, m₂</span> the two masses</li><li><span class="sym">r</span> the distance between them</li></ul>
+    </article>
+    <article class="eqc" data-id="pend" id="eq-pend">
+      <div class="eqtop"><span class="no">04</span><span class="tag">Galileo & Huygens</span></div>
+      <h3>The pendulum</h3>
+      <div class="formula" role="math" aria-label="T equals 2 pi root L over g"><i>T</i> = 2π<span class="rad">√</span>(<i>L</i> / <i>g</i>)</div>
+      <canvas class="cv" height="240" aria-label="A pendulum swinging; its length can be changed"></canvas>
+      <div class="sl"><label for="pendS">Length <span id="pendV"></span></label><input type="range" id="pendS" min="0.25" max="4" step="0.25" value="1"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>A pendulum’s swing time depends only on its length, not on how heavy it is or (for small swings) how far it swings. Four times longer means twice as slow. That made pendulum clocks the most accurate timekeepers for almost 300 years.</p>
+      <ul class="vars"><li><span class="sym">T</span> time for one full swing</li><li><span class="sym">L</span> length</li><li><span class="sym">g</span> gravity</li></ul>
+    </article>
+    <article class="eqc" data-id="spring" id="eq-spring">
+      <div class="eqtop"><span class="no">05</span><span class="tag">Hooke · 1678</span></div>
+      <h3>Hooke’s law</h3>
+      <div class="formula" role="math" aria-label="F equals minus k x"><i>F</i> = −<i>k</i><i>x</i></div>
+      <canvas class="cv" height="240" aria-label="A weight bouncing on a spring"></canvas>
+      <div class="sl"><label for="springS">Spring stiffness k <span id="springV"></span></label><input type="range" id="springS" min="5" max="80" step="5" value="20"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Stretch a spring twice as far and it pulls back twice as hard, always towards its resting point (that’s the minus sign). The result is a smooth bounce. Stiffer springs bounce faster. Car suspensions, trampolines and weighing scales all rely on it.</p>
+      <ul class="vars"><li><span class="sym">F</span> the spring’s force</li><li><span class="sym">k</span> stiffness</li><li><span class="sym">x</span> how far it’s stretched</li></ul>
+    </article>
+    <article class="eqc" data-id="energy" id="eq-energy">
+      <div class="eqtop"><span class="no">06</span><span class="tag">Conservation laws</span></div>
+      <h3>Energy is never lost</h3>
+      <div class="formula" role="math" aria-label="one half m v squared plus m g h equals a constant">½<i>m</i><i>v</i><sup>2</sup> + <i>m</i><i>g</i><i>h</i> = constant</div>
+      <canvas class="cv" height="220" aria-label="A skater rolling in a half-pipe with bars for motion energy and height energy"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>Energy changes form but the total stays the same. At the top of the ramp the skater has height energy and no speed; at the bottom it has all turned into motion energy. With no friction they would roll forever. In real life friction slowly turns it into heat.</p>
+      <ul class="vars"><li><span class="sym">½mv²</span> kinetic (motion) energy</li><li><span class="sym">mgh</span> potential (height) energy</li></ul>
+    </article>
+    <article class="eqc" data-id="mom" id="eq-mom">
+      <div class="eqtop"><span class="no">07</span><span class="tag">Conservation laws</span></div>
+      <h3>Momentum is conserved</h3>
+      <div class="formula" role="math" aria-label="m1 v1 plus m2 v2 equals m1 v1 prime plus m2 v2 prime"><i>m</i><sub>1</sub><i>v</i><sub>1</sub> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub> = <i>m</i><sub>1</sub><i>v</i><sub>1</sub>′ + <i>m</i><sub>2</sub><i>v</i><sub>2</sub>′</div>
+      <canvas class="cv" height="220" aria-label="Two carts colliding on a track"></canvas>
+      <div class="sl"><label for="momS">Mass of the second cart <span id="momV"></span></label><input type="range" id="momS" min="0.5" max="4" step="0.5" value="1"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Momentum is mass times velocity, and the total before a collision equals the total after. Equal carts swap speeds, like snooker balls. Hit a heavier cart and you bounce back; hit a lighter one and it zooms off. Rockets work the same way: gas pushed out backwards sends the rocket forwards.</p>
+      <ul class="vars"><li><span class="sym">m</span> mass</li><li><span class="sym">v</span> velocity before</li><li><span class="sym">v′</span> velocity after</li></ul>
+    </article>
+    <article class="eqc" data-id="ohm" id="eq-ohm">
+      <div class="eqtop"><span class="no">08</span><span class="tag">Ohm · 1827</span></div>
+      <h3>Ohm’s law</h3>
+      <div class="formula" role="math" aria-label="V equals I R"><i>V</i> = <i>I</i><i>R</i></div>
+      <canvas class="cv" height="220" aria-label="A battery, a resistor and a bulb, with charges flowing round the circuit"></canvas>
+      <div class="sl"><label for="ohmS">Resistance <span id="ohmV"></span></label><input type="range" id="ohmS" min="1" max="30" step="1" value="6"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Voltage is the push, current is how much charge flows, and resistance is how hard the path is. With the same 9-volt battery, more resistance means less current and a dimmer bulb. Think of water: pressure pushes it through a pipe, and a narrow pipe lets less through.</p>
+      <ul class="vars"><li><span class="sym">V</span> voltage, in volts</li><li><span class="sym">I</span> current, in amps</li><li><span class="sym">R</span> resistance, in ohms</li></ul>
+    </article>
+    <article class="eqc" data-id="wave" id="eq-wave">
+      <div class="eqtop"><span class="no">09</span><span class="tag">Every kind of wave</span></div>
+      <h3>The wave equation</h3>
+      <div class="formula" role="math" aria-label="v equals f lambda"><i>v</i> = <i>f</i><i>λ</i></div>
+      <canvas class="cv" height="220" aria-label="A sound wave whose wavelength shrinks as the frequency rises"></canvas>
+      <div class="sl"><label for="waveS">Frequency <span id="waveV"></span></label><input type="range" id="waveS" min="100" max="1000" step="50" value="300"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>A wave’s speed equals how many waves pass each second times the length of each one. Sound in air always travels at about 343 m/s, so higher notes have shorter waves. The same rule works for light, radio, ripples on a pond and earthquakes.</p>
+      <ul class="vars"><li><span class="sym">v</span> speed</li><li><span class="sym">f</span> frequency, waves per second</li><li><span class="sym">λ</span> wavelength</li></ul>
+    </article>
+    <article class="eqc" data-id="snell" id="eq-snell">
+      <div class="eqtop"><span class="no">10</span><span class="tag">Snell · 1621</span></div>
+      <h3>Snell’s law of refraction</h3>
+      <div class="formula" role="math" aria-label="n1 sine theta 1 equals n2 sine theta 2"><i>n</i><sub>1</sub> sin <i>θ</i><sub>1</sub> = <i>n</i><sub>2</sub> sin <i>θ</i><sub>2</sub></div>
+      <canvas class="cv" height="220" aria-label="A light ray bending as it enters water or glass"></canvas>
+      <div class="sl"><label for="snellS">Material’s refractive index <span id="snellV"></span></label><input type="range" id="snellS" min="1" max="2.4" step="0.05" value="1.33"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Light slows down when it enters water or glass, and that makes it bend towards the vertical. The slower it goes (the bigger n), the more it bends. That’s why a straw looks broken in a glass, why lenses focus and why diamonds sparkle.</p>
+      <ul class="vars"><li><span class="sym">n</span> refractive index (water 1.33, glass 1.5, diamond 2.42)</li><li><span class="sym">θ</span> angle from the vertical</li></ul>
+    </article>
+    <article class="eqc" data-id="gas" id="eq-gas">
+      <div class="eqtop"><span class="no">11</span><span class="tag">Ideal gas law</span></div>
+      <h3>The gas law</h3>
+      <div class="formula" role="math" aria-label="P V equals n R T"><i>P</i><i>V</i> = <i>n</i><i>R</i><i>T</i></div>
+      <canvas class="cv" height="220" aria-label="Gas molecules bouncing in a box; hotter molecules move faster and hit the walls harder"></canvas>
+      <div class="sl"><label for="gasS">Temperature <span id="gasV"></span></label><input type="range" id="gasS" min="100" max="600" step="25" value="300"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Gas pressure is billions of molecules hitting the walls. Heat the gas and they move faster, hitting harder and more often, so the pressure rises. That’s why a tyre’s pressure goes up on a hot day and a balloon shrinks in the freezer.</p>
+      <ul class="vars"><li><span class="sym">P</span> pressure</li><li><span class="sym">V</span> volume</li><li><span class="sym">n</span> amount of gas</li><li><span class="sym">R</span> gas constant</li><li><span class="sym">T</span> temperature in kelvin</li></ul>
+    </article>
+    <article class="eqc" data-id="entropy" id="eq-entropy">
+      <div class="eqtop"><span class="no">12</span><span class="tag">Second law of thermodynamics</span></div>
+      <h3>Entropy always increases</h3>
+      <div class="formula" role="math" aria-label="the change in entropy is greater than or equal to zero">Δ<i>S</i> ≥ 0</div>
+      <canvas class="cv" height="220" aria-label="Two coloured gases mixing after a divider is removed"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>Left alone, things spread out and mix: hot coffee cools, milk swirls into tea, a room gets messier. There are vastly more mixed-up arrangements than tidy ones, so random motion almost never un-mixes them. It’s why time seems to have a direction.</p>
+      <ul class="vars"><li><span class="sym">S</span> entropy, a measure of disorder</li><li><span class="sym">Δ</span> change in</li></ul>
+    </article>
+    <article class="eqc" data-id="emc" id="eq-emc">
+      <div class="eqtop"><span class="no">13</span><span class="tag">Einstein · 1905</span></div>
+      <h3>Mass is energy</h3>
+      <div class="formula" role="math" aria-label="E equals m c squared"><i>E</i> = <i>m</i><i>c</i><sup>2</sup></div>
+      <canvas class="cv" height="220" aria-label="A tiny glowing mass radiating rings of energy"></canvas>
+      <div class="sl"><label for="emcS">Mass <span id="emcV"></span></label><input type="range" id="emcS" min="0" max="6" step="1" value="3"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Mass is a hugely concentrated form of energy, and c², the speed of light squared, is a gigantic number. Turning even a gram of mass completely into energy would release about 90 trillion joules. The Sun converts about 4 million tonnes of mass into light every second.</p>
+      <ul class="vars"><li><span class="sym">E</span> energy, in joules</li><li><span class="sym">m</span> mass, in kilograms</li><li><span class="sym">c</span> speed of light, 299,792,458 m/s</li></ul>
+    </article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <b>Sources and further reading</b>
+  <ul><li>Isaac Newton, <i>Principia</i> (1687)</li><li>Richard Feynman, <i>The Feynman Lectures on Physics</i></li><li>Paul Hewitt, <i>Conceptual Physics</i></li><li>OpenStax, <i>College Physics</i> (free online)</li><li>U.S. Energy Information Administration, average US household electricity use (about 10,500 kWh a year)</li></ul>
+  <p>The animations are simplified models: no air resistance or friction unless stated, and some motions are slowed down or sped up so you can see them.</p>
+<div class="sitefoot"><span class="sf-l"><span class="sf-t">concepts.how · more concepts to come. · </span><a href="disclaimer.html">Disclaimer</a></span><span>Built by <b>Dad</b> for <b>Zara</b></span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function setupCanvas(cv){const d=window.devicePixelRatio||1;const h=+cv.dataset.h||+cv.getAttribute("height");if(!cv.dataset.h){cv.dataset.h=h;cv.style.height=h+"px"}const w=Math.round(cv.getBoundingClientRect().width);const c=cv.getContext("2d");if(cv._w!==w||cv._d!==d){cv._w=w;cv._d=d;cv.width=w*d;cv.height=h*d}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return{c,W:w,H:h}}
+const LANGES=document.documentElement.lang==="es";const LOC=LANGES?"es-ES":"en-US";const fmt=(n,d=0)=>n.toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:d});
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const pp=(t,p)=>{const u=(t%p)/p;return u<.5?u*2:2-u*2};// ping-pong 0..1..0
+let K={};function pal(){K={ink:css("--ink"),acc:css("--accent"),hot:css("--hot"),gold:css("--gold"),good:css("--good"),mut:css("--muted"),line:css("--line"),card:css("--card"),paper:css("--paper"),mono:css("--mono"),body:css("--body")}}
+const D={};
+
+const ln=(c,a,b,x,y,col,w=2)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke();c.lineWidth=1};
+const txt=(c,s,x,y,col,size=13,al="center",wt="")=>{c.fillStyle=col;c.font=`${wt} ${size}px ${K.mono}`;c.textAlign=al;c.fillText(s,x,y)};
+const cfill=(col,a)=>{const m=col.match(/^#([0-9a-f]{6})$/i);if(!m)return col;const n=parseInt(m[1],16);return`rgba(${n>>16},${(n>>8)&255},${n&255},${a})`};
+const arrow=(c,x1,y1,x2,y2,col,w=3)=>{ln(c,x1,y1,x2,y2,col,w);const a=Math.atan2(y2-y1,x2-x1),h=8+w;c.fillStyle=col;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(a-.4),y2-h*Math.sin(a-.4));c.lineTo(x2-h*Math.cos(a+.4),y2-h*Math.sin(a+.4));c.fill()};
+
+D.newton={lab:v=>v+" N",reset:true,draw(c,W,H,t,F,S){const m=2,a=F/m,L=20;if(S.t0===undefined)S.t0=t;let tt=t-S.t0;let x=.5*a*tt*tt;if(x>L){S.t0=t;tt=0;x=0}const v=a*tt;
+  const P=16,y0=H-50,sc=(W-2*P-60)/L;ln(c,P,y0,W-P,y0,K.line,3);for(let k=0;k<=L;k+=5){ln(c,P+k*sc,y0,P+k*sc,y0+6,K.mut,1);txt(c,k+" m",P+k*sc,y0+20,K.mut,10)}
+  const bx=P+x*sc,bw=54,bh=38;c.fillStyle=K.acc;c.fillRect(bx,y0-bh,bw,bh);txt(c,"2 kg",bx+bw/2,y0-bh/2+5,"#fff",12,"center","600");
+  arrow(c,bx-12-F*3,y0-bh/2,bx-4,y0-bh/2,K.hot,3);
+  if(v>.2)arrow(c,bx+bw/2,y0-bh-14,bx+bw/2+Math.min(v*4,W*.3),y0-bh-14,K.good,2);
+  return `a = ${F} ÷ 2 = ${fmt(a,1)} m/s²   ${LANGES?"velocidad":"speed"} ${fmt(v,1)} m/s`}};
+
+const PL=[["Moon","Luna",1.62],["Mars","Marte",3.71],["Earth","Tierra",9.81],["Jupiter","Júpiter",24.79]];
+D.fall={lab:v=>LANGES?PL[v][1]:PL[v][0],reset:true,draw(c,W,H,t,pi,S){const g=PL[pi][2],Hm=20,T=Math.sqrt(2*Hm/g);if(S.t0===undefined)S.t0=t;let tt=t-S.t0;if(tt>T+1.2){S.t0=t;tt=0}const tf=Math.min(tt,T);
+  const top=16,bot=H-16,sc=(bot-top)/Hm,x=W*.42;ln(c,x-60,bot,x+60,bot,K.line,3);
+  for(let k=0;k<=Hm;k+=5){ln(c,W*.2,top+k*sc,W*.2+8,top+k*sc,K.mut,1);txt(c,k+" m",W*.2-6,top+k*sc+4,K.mut,10,"right")}
+  for(let s=0;s<=tf;s+=.25){const d=.5*g*s*s;c.fillStyle=cfill(K.acc,.25);c.beginPath();c.arc(x,top+d*sc,9,0,7);c.fill();if(s>0)txt(c,fmt(s,2)+" s",x+18,top+d*sc+4,K.mut,10,"left")}
+  const d=.5*g*tf*tf;c.fillStyle=K.hot;c.beginPath();c.arc(x,top+d*sc,10,0,7);c.fill();
+  return `g = ${fmt(g,2)} m/s²   ${LANGES?"20 m en":"20 m in"} ${fmt(T,2)} s`}};
+
+D.orbit={lab:v=>fmt(v,2),reset:true,draw(c,W,H,t,v0,S){if(!S.p){S.p=[1,0];S.v=[0,v0];S.trail=[];S.last=t}
+  const a=1/(2-v0*v0),bb=a*Math.sqrt(1-Math.pow(v0*v0-1,2));const x0=1-2*a,x1=1;const sc=Math.min((W-30)/(x1-x0),(H-30)/(2*bb));const ox=W/2-(x0+x1)/2*sc,oy=H/2;
+  let dt=Math.min(.05,t-S.last);S.last=t;if(reduce)dt=0;const steps=40,h=dt*2.2/steps;for(let k=0;k<steps;k++){const r=Math.hypot(S.p[0],S.p[1]);const ax=-S.p[0]/r**3,ay=-S.p[1]/r**3;S.v[0]+=ax*h;S.v[1]+=ay*h;S.p[0]+=S.v[0]*h;S.p[1]+=S.v[1]*h}
+  S.trail.push([S.p[0],S.p[1]]);if(S.trail.length>260)S.trail.shift();
+  c.strokeStyle=cfill(K.acc,.35);c.lineWidth=2;c.beginPath();S.trail.forEach((p,i)=>{const X=ox+p[0]*sc,Y=oy-p[1]*sc;i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();c.lineWidth=1;
+  c.fillStyle=K.gold;c.beginPath();c.arc(ox,oy,12,0,7);c.fill();
+  const px=ox+S.p[0]*sc,py=oy-S.p[1]*sc,r=Math.hypot(S.p[0],S.p[1]);const f=1/(r*r);const len=Math.min(90,26*f);arrow(c,px,py,px+(ox-px)/(r*sc)*len,py+(oy-py)/(r*sc)*len,K.hot,2);
+  c.fillStyle=K.acc;c.beginPath();c.arc(px,py,7,0,7);c.fill();
+  return `r = ${fmt(r,2)}   ${LANGES?"tirón":"pull"} ∝ 1/r² = ${fmt(f,2)}   ${LANGES?"velocidad":"speed"} ${fmt(Math.hypot(S.v[0],S.v[1]),2)}`}};
+
+D.pend={lab:v=>fmt(v,2)+" m",draw(c,W,H,t,L){const g=9.81,T=2*Math.PI*Math.sqrt(L/g);const th=.45*Math.cos(2*Math.PI*t/T);const px=W/2,py=14,len=(H-40)*Math.sqrt(L/4)*.95+20*(L/4);
+  ln(c,px-50,py,px+50,py,K.ink,3);const bx=px+Math.sin(th)*len,by=py+Math.cos(th)*len;ln(c,px,py,bx,by,K.mut,2);c.fillStyle=K.acc;c.beginPath();c.arc(bx,by,12,0,7);c.fill();
+  c.setLineDash([3,4]);c.strokeStyle=K.line;c.beginPath();c.arc(px,py,len,Math.PI/2-.45,Math.PI/2+.45);c.stroke();c.setLineDash([]);
+  return `T = ${fmt(T,2)} s ${LANGES?"por oscilación":"per swing"}`}};
+
+D.spring={lab:v=>v+" N/m",draw(c,W,H,t,k){const m=1,w=Math.sqrt(k/m),A=.1,x=A*Math.cos(w*t*.8);const px=W/2,top=12,rest=H*.55,sc=(H*.3)/A*.9;const y=rest+x*sc;
+  ln(c,px-50,top,px+50,top,K.ink,3);c.strokeStyle=K.mut;c.lineWidth=2;c.beginPath();c.moveTo(px,top);const n=14;for(let i=1;i<n;i++){const yy=top+(y-22-top)*i/n;c.lineTo(px+(i%2?14:-14),yy)}c.lineTo(px,y-22);c.stroke();c.lineWidth=1;
+  c.fillStyle=K.acc;c.fillRect(px-24,y-22,48,40);txt(c,"1 kg",px,y+3,"#fff",11,"center","600");
+  c.setLineDash([3,4]);ln(c,px-70,rest-2,px+70,rest-2,K.line,1);c.setLineDash([]);
+  const F=-k*x;if(Math.abs(F)>.3)arrow(c,px+46,y-2,px+46,y-2+F*3,K.hot,3);
+  return `F = −${k} × ${fmt(x,3)} = ${fmt(F,2)} N   T = ${fmt(2*Math.PI/w,2)} s`}};
+
+D.energy={draw(c,W,H,t){const A=1,w=1.6,x=A*Math.cos(w*t);const P=20,X=u=>W*.06+(u+1.15)/2.3*(W*.58),Y=h=>H-24-h*(H-50);
+  c.strokeStyle=K.ink;c.lineWidth=3;c.beginPath();for(let i=0;i<=80;i++){const u=-1.15+2.3*i/80;const yy=Y(u*u);i?c.lineTo(X(u),yy):c.moveTo(X(u),yy)}c.stroke();c.lineWidth=1;
+  const h=x*x,ke=A*A-h;c.fillStyle=K.hot;c.beginPath();c.arc(X(x),Y(h)-10,10,0,7);c.fill();
+  const bx=W*.72,bw=(W*.26-20)/3,base=H-24,full=H-60;const bars=[[ke,"#2BB673",LANGES?"movimiento":"motion"],[h,K.acc,LANGES?"altura":"height"],[A*A,K.gold,"total"]];
+  bars.forEach(([v,col,l],i)=>{const x0=bx+i*(bw+10);c.fillStyle=col;c.fillRect(x0,base-v/(A*A)*full,bw,v/(A*A)*full);txt(c,l,x0+bw/2,base+14,K.mut,10)});
+  return `${LANGES?"movimiento":"motion"} ${fmt(ke*100)}% + ${LANGES?"altura":"height"} ${fmt(h*100)}% = 100%`}};
+
+D.mom={lab:v=>fmt(v,1)+" kg",reset:true,draw(c,W,H,t,m2,S){const m1=1,v=2,T=6;const tt=t%T;const L=12,P=16,sc=(W-2*P)/L,y0=H-40;const x2s=6.5,gap=0;
+  const v1p=(m1-m2)/(m1+m2)*v,v2p=2*m1/(m1+m2)*v;const tc=(x2s-1-1)/v; // cart1 front reaches cart2
+  let x1,x2;if(tt<tc){x1=1+v*tt;x2=x2s}else{x1=1+v*tc+v1p*(tt-tc);x2=x2s+v2p*(tt-tc)}
+  ln(c,P,y0,W-P,y0,K.line,3);const w1=1*sc*.9,w2=Math.sqrt(m2)*sc*.9,h1=30,h2=30*Math.sqrt(m2);
+  c.fillStyle=K.acc;c.fillRect(P+(x1-1)*sc,y0-h1,w1,h1);txt(c,"1 kg",P+(x1-1)*sc+w1/2,y0-h1-8,K.mut,11,"center","600");
+  c.fillStyle=K.hot;c.fillRect(P+x2*sc,y0-h2,w2,h2);txt(c,fmt(m2,1)+" kg",P+x2*sc+w2/2,y0-h2-8,K.mut,11,"center","600");
+  const after=tt>=tc;const p1=after?m1*v1p:m1*v,p2=after?m2*v2p:0;
+  return `${after?(LANGES?"Después":"After"):(LANGES?"Antes":"Before")}: ${fmt(p1,2)} + ${fmt(p2,2)} = ${fmt(p1+p2,2)} kg·m/s`}};
+
+D.ohm={lab:v=>v+" Ω",draw(c,W,H,t,R,S){const V=9,I=V/R;if(S.ph===undefined)S.ph=0;if(S.lt===undefined)S.lt=t;S.ph+=(t-S.lt)*I*.25;S.lt=t;
+  const x0=W*.15,x1=W*.85,y0=30,y1=H-30;const per=2*(x1-x0)+2*(y1-y0);const at=s=>{s=((s%per)+per)%per;if(s<x1-x0)return[x0+s,y0];s-=x1-x0;if(s<y1-y0)return[x1,y0+s];s-=y1-y0;if(s<x1-x0)return[x1-s,y1];s-=x1-x0;return[x0,y1-s]};
+  c.strokeStyle=K.ink;c.lineWidth=2.5;c.strokeRect(x0,y0,x1-x0,y1-y0);c.lineWidth=1;
+  // battery (left side)
+  const by=(y0+y1)/2;c.fillStyle=K.paper;c.fillRect(x0-14,by-16,28,32);ln(c,x0-14,by-6,x0+14,by-6,K.ink,3);ln(c,x0-8,by+6,x0+8,by+6,K.ink,3);txt(c,"9 V",x0-20,by+4,K.mut,11,"right");
+  // resistor top
+  const rx=(x0+x1)/2-40;c.fillStyle=K.paper;c.fillRect(rx-4,y0-12,88,24);c.strokeStyle=K.ink;c.lineWidth=2;c.beginPath();c.moveTo(rx-4,y0);for(let i=0;i<8;i++)c.lineTo(rx+5+i*10,y0+(i%2?10:-10));c.lineTo(rx+84,y0);c.stroke();c.lineWidth=1;txt(c,R+" Ω",(x0+x1)/2,y0-16,K.mut,11);
+  // bulb right
+  const glow=clamp(I/9);c.fillStyle=`rgba(250,200,40,${.15+.85*glow})`;c.beginPath();c.arc(x1,by,16+glow*10,0,7);c.fill();c.strokeStyle=K.ink;c.beginPath();c.arc(x1,by,14,0,7);c.stroke();
+  for(let k=0;k<24;k++){const[px,py]=at(S.ph*40+k*per/24);c.fillStyle=K.acc;c.beginPath();c.arc(px,py,3.5,0,7);c.fill()}
+  return `I = 9 V ÷ ${R} Ω = ${fmt(I,2)} A`}};
+
+D.wave={lab:v=>v+" Hz",draw(c,W,H,t,f){const v=343,lam=v/f,span=3.5;const sc=W/span,mid=H/2,A=H*.28;const ph=t*2;
+  c.strokeStyle=K.acc;c.lineWidth=3;c.beginPath();for(let x=0;x<=W;x++){const y=mid-Math.sin(2*Math.PI*(x/sc/lam)-ph)*A;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.lineWidth=1;
+  const x0=((ph/(2*Math.PI))*lam+lam/4)%lam;const xa=(x0+lam*0)*sc;if(lam*sc<W-20){const s=xa;arrow(c,s,mid+A+14,s+lam*sc,mid+A+14,K.hot,2);arrow(c,s+lam*sc,mid+A+14,s,mid+A+14,K.hot,2);txt(c,"λ",s+lam*sc/2,mid+A+30,K.hot,13,"center","700")}
+  return `λ = 343 ÷ ${f} = ${fmt(lam,2)} m`}};
+
+D.snell={lab:v=>fmt(v,2),draw(c,W,H,t,n2){const th1=(Math.sin(t*.6)*.5+.5)*1.3;const th2=Math.asin(Math.sin(th1)/n2);const cx=W/2,cy=H/2,L=Math.min(W,H)*.55;
+  c.fillStyle=cfill(K.acc,.15);c.fillRect(0,cy,W,H-cy);ln(c,0,cy,W,cy,K.line,2);c.setLineDash([4,4]);ln(c,cx,10,cx,H-10,K.mut,1);c.setLineDash([]);
+  txt(c,LANGES?"aire":"air",12,cy-10,K.mut,11,"left");txt(c,"n = "+fmt(n2,2),12,cy+18,K.mut,11,"left");
+  arrow(c,cx-Math.sin(th1)*L,cy-Math.cos(th1)*L,cx,cy,K.gold,3);arrow(c,cx,cy,cx+Math.sin(th2)*L,cy+Math.cos(th2)*L,K.hot,3);
+  c.globalAlpha=.25;ln(c,cx,cy,cx+Math.sin(th1)*L,cy+Math.cos(th1)*L,K.gold,2);c.globalAlpha=1;
+  return `θ₁ = ${fmt(th1*180/Math.PI)}°   θ₂ = ${fmt(th2*180/Math.PI)}°`}};
+
+D.gas={lab:v=>v+" K",draw(c,W,H,t,T,S){const N=60;if(!S.p){S.p=Array.from({length:N},()=>{const a=Math.random()*7;return{x:Math.random(),y:Math.random(),dx:Math.cos(a),dy:Math.sin(a)}});S.lt=t;S.hits=[]}
+  const dt=Math.min(.05,t-S.lt);S.lt=t;const sp=.12*Math.sqrt(T/300);const bw=W*.7,bh=H-30,bx=14,by=14;
+  S.p.forEach(p=>{p.x+=p.dx*sp*dt*(1+.0*Math.random());p.y+=p.dy*sp*dt*bw/bh;let hit=0;if(p.x<0){p.x=-p.x;p.dx*=-1;hit=1}if(p.x>1){p.x=2-p.x;p.dx*=-1;hit=1}if(p.y<0){p.y=-p.y;p.dy*=-1;hit=1}if(p.y>1){p.y=2-p.y;p.dy*=-1;hit=1}if(hit)S.hits.push(t)});
+  S.hits=S.hits.filter(h=>t-h<2);
+  c.strokeStyle=K.ink;c.lineWidth=3;c.strokeRect(bx,by,bw,bh);c.lineWidth=1;
+  const hot=clamp((T-100)/500);S.p.forEach(p=>{c.fillStyle=`rgb(${Math.round(40+200*hot)},${Math.round(90-30*hot)},${Math.round(240-200*hot)})`;c.beginPath();c.arc(bx+4+p.x*(bw-8),by+4+p.y*(bh-8),4,0,7);c.fill()});
+  const P=T/300;const gx=bx+bw+20,gw=W-gx-14,gh=bh;c.fillStyle=cfill(K.mut,.15);c.fillRect(gx,by,gw,gh);const fh=gh*clamp(P/2);c.fillStyle=K.hot;c.fillRect(gx,by+gh-fh,gw,fh);txt(c,LANGES?"presión":"pressure",gx+gw/2,by+gh+12,K.mut,10);
+  return `T = ${T} K (${fmt(T-273.15)} °C)   P ∝ T → ${fmt(P,2)} × ${LANGES?"la presión a 300 K":"the pressure at 300 K"}`}};
+
+D.entropy={draw(c,W,H,t,v,S){const N=140,per=22;if(!S.p||t-S.t0>per){S.t0=t;S.p=Array.from({length:N},(_,i)=>({x:i<N/2?Math.random()*.48:.52+Math.random()*.48,y:Math.random(),c:i<N/2?0:1}))}
+  const tt=t-S.t0;const open=tt>1.2;S.p.forEach(p=>{const s=.009;p.x+=(Math.random()-.5)*s*2;p.y+=(Math.random()-.5)*s*2;if(!open){if(p.c===0)p.x=Math.min(p.x,.49);else p.x=Math.max(p.x,.51)}p.x=clamp(p.x,0,1);p.y=clamp(p.y,0,1)});
+  const bx=14,by=14,bw=W-28,bh=H-28;c.strokeStyle=K.ink;c.lineWidth=3;c.strokeRect(bx,by,bw,bh);if(!open)ln(c,bx+bw/2,by,bx+bw/2,by+bh,K.ink,3);c.lineWidth=1;
+  S.p.forEach(p=>{c.fillStyle=p.c?K.hot:K.acc;c.beginPath();c.arc(bx+3+p.x*(bw-6),by+3+p.y*(bh-6),3.5,0,7);c.fill()});
+  const leftBlue=S.p.filter(p=>p.c===0&&p.x<.5).length;const mix=1-Math.abs(leftBlue/(N/2)-.5)*2;
+  return (LANGES?"Mezcla: ":"Mixed: ")+fmt(clamp((1-leftBlue/(N/2))*200,0,100))+"%"}};
+
+const MASS=[0.000001,0.001,0.1,1,10,100,1000];
+D.emc={lab:v=>{const g=MASS[v];return g<0.001?fmt(g*1e6)+" µg":g<1?fmt(g*1000)+" mg":g<1000?fmt(g)+" g":fmt(g/1000)+" kg"},draw(c,W,H,t,vi){const g=MASS[vi],E=g/1000*299792458**2;const homes=E/3.78e10;
+  const cx=W/2,cy=H/2;for(let k=0;k<5;k++){const r=((t*40+k*30)%150);c.strokeStyle=`rgba(242,183,5,${clamp(1-r/150)*.8})`;c.lineWidth=3;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke()}c.lineWidth=1;
+  c.fillStyle=K.gold;c.beginPath();c.arc(cx,cy,6+vi*2,0,7);c.fill();
+  const ex=Math.floor(Math.log10(E)),mant=E/10**ex;
+  const hs=homes<1?(LANGES?`${fmt(homes*365,1)} días de una casa`:`${fmt(homes*365,1)} days of a home’s electricity`):(LANGES?`${fmt(homes,homes<10?1:0)} años de electricidad de una casa`:`${fmt(homes,homes<10?1:0)} years of a home’s electricity`);
+  return `E = ${fmt(mant,1)} × 10<sup>${ex}</sup> J ≈ ${hs}`}};
+
+// runtime
+pal();
+const RUN=[...document.querySelectorAll(".eqc")].map(el=>{const id=el.dataset.id;const cv=el.querySelector("canvas"),sl=el.querySelector("input[type=range]"),out=el.querySelector(".out");return{id,el,cv,sl,out,t:0,vis:false,state:{}}});
+function frame(r){const f=D[r.id];if(!f)return;const v=r.sl?+r.sl.value:null;const{c,W,H}=setupCanvas(r.cv);const o=f.draw(c,W,H,r.t,v,r.state);if(r.sl&&f.lab)r.el.querySelector("#"+r.id+"V").textContent=f.lab(v);if(o!==undefined&&r.out.innerHTML!==o)r.out.innerHTML=o}
+RUN.forEach(r=>{if(r.sl)r.sl.addEventListener("input",()=>{if(D[r.id].reset)r.state={};frame(r)});r.t=reduce?(D[r.id]&&D[r.id].still||3):0});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const r=RUN.find(x=>x.cv===e.target);r.vis=e.isIntersecting}),{rootMargin:"100px"});RUN.forEach(r=>io.observe(r.cv));
+let last=performance.now();function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;RUN.forEach(r=>{if(r.vis){r.t+=dt;frame(r)}});requestAnimationFrame(loop)}
+RUN.forEach(frame);if(!reduce)requestAnimationFrame(loop);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>RUN.forEach(frame),120)});
+addEventListener("themechange",()=>{pal();RUN.forEach(frame)});
+</script>
+</body>
+</html>

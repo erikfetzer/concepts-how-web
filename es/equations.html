@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Consent Mode v2: everything denied until the visitor accepts -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+try{if(localStorage.getItem('consent')==='granted')gtag('consent','update',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'})}catch(e){}</script>
+<script src="../consent.js" defer></script>
+<!-- Google Analytics 4 (respects the consent settings above) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1EL2GJW0J3"></script>
+<script>gtag('js',new Date());gtag('config','G-1EL2GJW0J3');</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T9P7XFHH');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8">
+<style>@media (max-width:1180px){.js .site a.nl{display:none}}@media (max-width:640px){.js .site .wrap:has(a.nl)>.ctl{display:none}}</style>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="../theme.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecuaciones · concepts.how</title>
+<meta name="description" content="Pitágoras, π, la identidad de Euler, el número áureo, la fórmula cuadrática, e y la campana de Gauss: ecuaciones famosas, cada una con una animación que muestra por qué funciona.">
+<link rel="alternate" hreflang="en" href="https://concepts.how/equations">
+<link rel="alternate" hreflang="es" href="https://concepts.how/es/equations">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="concepts.how">
+<meta property="og:title" content="Ecuaciones · concepts.how">
+<meta property="og:description" content="Pitágoras, π, la identidad de Euler, el número áureo, la fórmula cuadrática, e y la campana de Gauss: ecuaciones famosas, cada una con una animación que muestra por qué funciona.">
+<meta property="og:url" content="https://concepts.how/equations">
+<meta property="og:image" content="https://concepts.how/og.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="concepts.how: cómo funcionan. Explicaciones interactivas.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ecuaciones · concepts.how">
+<meta name="twitter:description" content="Pitágoras, π, la identidad de Euler, el número áureo, la fórmula cuadrática, e y la campana de Gauss: ecuaciones famosas, cada una con una animación que muestra por qué funciona.">
+<meta name="twitter:image" content="https://concepts.how/og.png?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --paper:#F3F5F8; --card:#FFFFFF; --ink:#0E1A2B; --muted:#596579; --line:#D3DAE3;
+  --accent:#1D47F0; --accent-ink:#FFFFFF; --accent-soft:#E4EAFE;
+  --hot:#E4572E; --gold:#D99A0B; --good:#1E8A5A;
+  --display:"Syne","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0A0F17; --card:#111925; --ink:#E7EDF6; --muted:#97A3B6; --line:#243246;
+  --accent:#7E9CFF; --accent-ink:#0A0F17; --accent-soft:#18244A; --hot:#FF7A55; --gold:#F2B134; --good:#4CC38A; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#0A0F17; --card:#111925; --ink:#E7EDF6; --muted:#97A3B6; --line:#243246;
+  --accent:#7E9CFF; --accent-ink:#0A0F17; --accent-soft:#18244A; --hot:#FF7A55; --gold:#F2B134; --good:#4CC38A; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;max-width:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+a{color:var(--accent)}
+.site{border-bottom:1px solid var(--line);background:var(--paper)}
+.site .wrap{display:flex;align-items:center;gap:18px;min-height:52px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.045em;color:var(--ink);text-decoration:none;margin-right:auto}
+.site a.nl{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 0;border-bottom:2px solid transparent}
+.site a.nl:hover{color:var(--ink)}
+.site a.nl[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+/* logarithmic rule: decades of ticks */
+.rule{height:12px;opacity:.5;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 30px,var(--ink) 30px 31px,transparent 31px 48px,var(--ink) 48px 49px,transparent 49px 60px,var(--ink) 60px 61px,transparent 61px 68px,var(--ink) 68px 69px,transparent 69px 100px) bottom/100% 7px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 100px) bottom/100% 12px no-repeat}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.eyebrow b{color:var(--accent);font-weight:600}
+.hero{padding:clamp(24px,4vw,44px) 0 6px}
+.hero h1{font-size:clamp(40px,6.6vw,86px);font-weight:800;letter-spacing:-.035em;margin:12px 0 14px;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{max-width:66ch;color:var(--muted);font-size:17px;margin:0}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.jump a{font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}
+.jump a:hover{border-color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:start;margin-top:22px}
+.cv{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+.pill:hover{border-color:var(--accent)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;min-height:40px;font-weight:500}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px}
+.sl label{display:flex;justify-content:space-between;font-size:14px}
+.sl label span{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.stack{display:grid;gap:14px}
+.callout{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:14px}
+.callout>b:first-child{display:block;margin-bottom:2px}
+.ro{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.ro .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ro .v{font-family:var(--mono);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.big{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.05}
+.obj{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper)}
+.obj .nm{font-family:var(--display);font-size:24px;font-weight:700}
+.obj .sz{font-family:var(--mono);font-size:15px;color:var(--accent);margin:2px 0 6px}
+.obj p{margin:0;font-size:14px}
+section.block{padding-top:clamp(48px,6vw,80px);scroll-margin-top:20px}
+.shead{display:grid;gap:8px;margin-bottom:6px;max-width:74ch}
+.shead h2{font-size:clamp(28px,3.8vw,44px);font-weight:700;letter-spacing:-.02em}
+.shead p{margin:0;color:var(--muted)}
+.cal{margin-top:22px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.mo{position:relative;height:74px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.mo span{position:absolute;left:6px;top:4px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mk{position:absolute;bottom:6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--accent);border:2px solid var(--card);cursor:pointer;padding:0}
+.mk.on{background:var(--hot);transform:scale(1.35)}
+.dec31{margin-top:10px;position:relative;height:56px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.dec31 .lb{position:absolute;left:8px;top:4px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.evlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:8px;margin-top:14px}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.ev:hover,.ev.on{border-color:var(--hot)}
+.ev .d{font-family:var(--mono);font-size:12px;color:var(--hot);grid-row:span 2;align-self:start;min-width:70px;padding-top:2px}
+.ev .t{font-weight:600;font-size:14px}
+.ev .a{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px;margin-top:22px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
+.pc .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pc h3{font-size:21px;font-weight:700}
+.pc .yr{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.pc .stat{font-family:var(--mono);font-size:13px;color:var(--hot)}
+.pc p{margin:0;font-size:14.5px}
+.pie{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:6px}
+.pie i{display:block;height:100%}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;padding-bottom:40px;color:var(--muted);font-size:13px}
+footer ul{padding-left:18px;margin:6px 0 0}
+@media (max-width:960px){.demo{grid-template-columns:1fr}}
+@media (max-width:600px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* game theory */
+.mx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:14px}
+.mx .h{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.mx .h.r{justify-content:flex-start;text-align:left}
+.mx .c{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:12px 8px;display:grid;place-items:center;gap:2px;text-align:center;min-height:84px;position:relative;transition:border-color .2s,background .2s}
+.mx .c.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card));box-shadow:0 0 0 2px var(--gold) inset}
+.mx .c .pp{font-family:var(--display);font-size:clamp(20px,2.6vw,28px);font-weight:700;line-height:1}
+.mx .c small{font-size:12px;color:var(--muted)}
+.you{color:var(--accent)}.them{color:var(--hot)}
+.dots{display:flex;gap:4px;flex-wrap:wrap;min-height:18px}
+.dot{width:16px;height:16px;border-radius:50%;display:inline-block}
+.dot.C{background:var(--accent)}.dot.D{background:var(--hot)}
+.dot.e{border:1.5px dashed var(--line)}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mvbtn{flex:1;min-height:52px;font-size:16px}
+.mvbtn.d{background:var(--hot);border-color:var(--hot);color:#fff}
+.mvbtn.d:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sq{width:100%;max-width:560px;aspect-ratio:1;display:block;border-radius:10px;border:1px solid var(--line);background:var(--paper);margin:0 auto;image-rendering:pixelated}
+.nx{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+.nx .h{font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;overflow-wrap:anywhere}
+.nx .h.r{justify-content:flex-start;text-align:left}
+.nx .h.col{color:var(--hot)}.nx .h.row{color:var(--accent)}
+.nx .c{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;position:relative}
+.nx .c.ne{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:color-mix(in srgb,var(--gold) 12%,var(--card))}
+.nx input{width:100%;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:6px 4px;text-align:center;font-family:var(--mono);font-size:15px;font-weight:600}
+.nx input.a{color:var(--accent)}.nx input.b{color:var(--hot)}
+.nx input.br{border-color:currentColor;box-shadow:0 0 0 1px currentColor inset}
+.nx .tag{position:absolute;top:-9px;right:8px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;background:var(--gold);color:#111;border-radius:4px;padding:1px 5px}
+.bigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mono{font-family:var(--mono)}
+select{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px;max-width:100%;min-width:0}
+@media (max-width:520px){.bigs{grid-template-columns:1fr 1fr}.mx .c{min-height:70px;padding:8px 4px}}
+/* logic */
+.tf{font-family:var(--mono);font-weight:600}
+.tf.t{color:var(--good)}.tf.f{color:var(--hot)}
+.tog{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;background:var(--card);cursor:pointer;font:inherit;color:inherit;min-height:40px}
+.tog b{font-family:var(--mono);font-size:15px}
+.tog span{font-family:var(--mono);font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--hot);color:#fff;min-width:54px;text-align:center}
+.tog[aria-pressed="true"] span{background:var(--good)}
+.opgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.opb{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 4px;cursor:pointer;font:inherit;color:inherit;display:grid;gap:2px;justify-items:center;min-height:58px}
+.opb b{font-family:var(--mono);font-size:20px;line-height:1}
+.opb small{font-size:11px;color:var(--muted);text-align:center}
+.opb[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.mini{border-collapse:collapse;width:100%;font-size:14px}
+.mini th,.mini td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+.mini th{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500}
+.mini tr.on td{background:var(--accent-soft)}
+.scrollx{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.tt{border-collapse:collapse;font-family:var(--mono);font-size:14px;width:100%}
+.tt th{position:sticky;top:0;background:var(--card);font-weight:600;font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tt td{padding:5px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.tt th.res,.tt td.res{background:var(--accent-soft)}
+.tt th.v,.tt td.v{border-right:1px solid var(--line)}
+.tt tr.bad td{background:color-mix(in srgb,var(--hot) 14%,transparent)}
+.tt tr.good td{background:color-mix(in srgb,var(--good) 12%,transparent)}
+.inp{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;font-family:var(--mono);font-size:16px}
+.inp.err{border-color:var(--hot)}
+textarea.inp{resize:vertical;min-height:84px;line-height:1.5}
+.keys{display:flex;flex-wrap:wrap;gap:4px}
+.keys button{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:40px;min-height:38px;font-family:var(--mono);font-size:16px;cursor:pointer}
+.keys button:hover{border-color:var(--accent)}
+.verdict{font-family:var(--display);font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.1}
+.verdict.ok{color:var(--good)}.verdict.no{color:var(--hot)}
+.steps{display:grid;gap:8px;counter-reset:st;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:14.5px;animation:fin .35s ease}
+.steps li::before{content:counter(st);font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.steps li.qed{border-color:var(--good)}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.gate svg{width:100%;height:auto;display:block}
+.people{display:flex;gap:10px;flex-wrap:wrap}
+.who{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px;cursor:pointer;font:inherit;color:inherit;display:grid;justify-items:center;gap:4px;min-width:92px}
+.who .face{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;background:var(--paper);border:2px dashed var(--line)}
+.who.k .face{background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent)}
+.who.v .face{background:var(--hot);color:#fff;border:2px solid var(--hot)}
+.who small{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.say{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:14.5px}
+.say .sp{font-family:var(--display);font-weight:800}
+.say .ck{font-family:var(--mono);font-size:12px;font-weight:600}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px;margin-top:14px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.fc .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fc h3{font-size:19px;font-weight:700}
+.fc .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.fc p{margin:0;font-size:14px}
+.fc .ex{border-left:3px solid var(--line);padding-left:10px;color:var(--muted);font-style:italic}
+.qopt{display:grid;gap:6px}
+.qopt button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.qopt button:hover{border-color:var(--accent)}
+.qopt button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}
+.qopt button.wrong{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 12%,var(--card))}
+.qtext{font-size:17px;font-style:italic;border-left:3px solid var(--accent);padding-left:12px;margin:0}
+.search{width:100%;min-width:0;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:9px 14px;font:inherit}
+.row2{display:flex;flex-wrap:wrap;gap:8px}
+.ghostb{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.ghostb[aria-pressed=true]{border-color:var(--accent)!important;color:var(--accent)!important}
+.k2{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.note{margin:0;color:var(--muted);font-size:14px;line-height:1.5}.note b{color:var(--ink)}
+.wrapseg{flex-wrap:wrap}
+.txt{width:100%;box-sizing:border-box;font:500 15px var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.v.sm{font-size:14px;line-height:1.35;word-break:break-word}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.eqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px}
+.eqc{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:90px}
+.eqc .eqtop{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted)}
+.eqc h3{margin:0;font-family:var(--display);font-size:22px;letter-spacing:-.02em}
+.formula{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;font-size:clamp(24px,4.4vw,32px);line-height:1.3;padding:10px 14px;border-radius:14px;background:var(--accent-soft);text-align:center;overflow-x:auto;white-space:nowrap}
+.formula i{font-style:italic}.formula sup{font-size:.6em}.formula sub{font-size:.6em}
+.formula .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;margin:0 .1em}.formula .frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.formula .rad{font-family:-apple-system,"Segoe UI","DejaVu Sans",sans-serif;font-style:normal;font-size:.9em;margin-right:.02em}
+.eqc .cv{border-radius:14px;background:var(--paper)}
+.eqc .out{font:600 14px var(--mono);min-height:1.4em;color:var(--ink)}
+.eqc p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
+.vars{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.vars .sym{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:16px;color:var(--ink);margin-right:2px}
+</style>
+
+<style>.sitefoot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:nowrap;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:13px;color:var(--muted)}.sitefoot:only-child{border-top:0;margin-top:0;padding-top:0}.sitefoot b{color:var(--ink);font-weight:600}.sitefoot>span{white-space:nowrap}.sitefoot a{color:inherit;text-decoration:underline;text-underline-offset:2px}.sitefoot a:hover{color:var(--accent)}@media (max-width:640px){.sitefoot .sf-t{display:none}}@media (max-width:400px){.sitefoot{font-size:12px;gap:8px}}@media (max-width:350px){.sitefoot{font-size:11px}}</style>  <script defer src="/_vercel/insights/script.js"></script>
+<style>.lp{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.lp a{display:grid;place-items:center;min-width:34px;height:32px;padding:0 8px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-decoration:none;border:0}.lp a:hover{color:var(--ink)}.lp a[aria-current=true]{background:var(--ink);color:var(--paper)}.lp a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ctl{display:inline-flex;gap:8px;align-items:center}@media (max-width:640px){.site .ctl{margin-left:auto}.site .wrap{row-gap:4px;padding-bottom:8px}}</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T9P7XFHH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav class="site" aria-label="Sitio">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Inicio de concepts.how">concepts<span style="color:var(--accent)">.</span>how</a>
+    <a class="nl" href="units.html">Unidades</a>
+    <a class="nl" href="voting.html">Votación</a>
+    <a class="nl" href="time.html">Tiempo</a>
+    <a class="nl" href="blockchain.html">Blockchain</a>
+    <a class="nl" href="quantum.html">Cuántica</a>
+    <a class="nl" href="dimensions.html">Dimensiones</a>
+    <a class="nl" href="universe.html">Universo</a>
+    <a class="nl" href="gametheory.html">Teoría de juegos</a>
+    <a class="nl" href="logic.html">Lógica</a>
+    <a class="nl" href="probability.html">Probabilidad</a>
+    <a class="nl" href="correlation.html">Correlación</a>
+    <a class="nl" href="equations.html" aria-current="page">Ecuaciones</a>
+    <a class="nl" href="codes.html">Códigos</a>
+    <a class="nl" href="infinity.html">Infinito</a>
+    <a class="nl" href="language.html">Lenguaje</a>
+    <a class="nl" href="maps.html">Mapas</a>
+    <a class="nl" href="money.html">Dinero</a>
+    <a class="nl" href="light.html">Luz y color</a>
+    <a class="nl" href="lightspeed.html">Velocidad de la luz</a>
+    <a class="nl" href="physics.html">Leyes de la física</a>
+    <a class="nl" href="algorithms.html">Algoritmos</a>
+    <a class="nl" href="mind.html">Sesgos y mente</a>
+    <a class="nl" href="music.html">Música y sonido</a>
+    <a class="nl" href="evolution.html">Evolución</a>
+    <a class="nl" href="internet.html">Internet</a>
+    <a class="nl" href="wireless.html">Inalámbrico</a><span class="ctl"><span class="lp" role="group" aria-label="Idioma"><a href="../equations.html" lang="en" hreflang="en" aria-current="false" title="English">EN</a><a href="equations.html" lang="es" hreflang="es" aria-current="true" title="Español">ES</a></span><span data-theme-picker></span></span>
+  </div>
+</nav>
+<div class="rule" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow"><b>Ecuaciones</b> · grandes ideas en una línea</div>
+    <h1>Una idea entera <em>en una línea.</em></h1>
+    <p class="lede">Algunas de las ideas más potentes de las matemáticas caben en unos pocos símbolos. Cada tarjeta muestra una, con una animación de por qué es cierta y para qué sirve. Algunas tienen un control deslizante para jugar. No hay examen: solo mira cómo se mueven las formas.</p>
+    <nav class="jump" aria-label="En esta página"><a href="#eq-pyth">Pitágoras</a><a href="#eq-circle">Área del círculo</a><a href="#eq-pi">π</a><a href="#eq-euler">Euler</a><a href="#eq-sine">Ondas seno</a><a href="#eq-fib">Número áureo</a><a href="#eq-tri">1 + 2 + … + n</a><a href="#eq-geo">½ + ¼ + …</a><a href="#eq-quad">Cuadrática</a><a href="#eq-e">e</a><a href="#eq-poly">V − E + F</a><a href="#eq-bell">Campana de Gauss</a></nav>
+  </header>
+  <section class="block" aria-label="Ecuaciones">
+    <div class="eqgrid">
+    <article class="eqc" data-id="pyth" id="eq-pyth">
+      <div class="eqtop"><span class="no">01</span><span class="tag">Geometría · hacia 500 a. C.</span></div>
+      <h3>Teorema de Pitágoras</h3>
+      <div class="formula" role="math" aria-label="a al cuadrado más b al cuadrado es igual a c al cuadrado"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup></div>
+      <canvas class="cv" height="220" aria-label="Un triángulo rectángulo con un cuadrado dibujado en cada lado"></canvas>
+      <div class="sl"><label for="pythS">Lado corto a <span id="pythV"></span></label><input type="range" id="pythS" min="1" max="6" step="0.5" value="3"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>En cualquier triángulo rectángulo, el cuadrado sobre el lado más largo tiene exactamente la misma área que los dos cuadrados pequeños juntos. Los constructores lo usan desde hace miles de años para hacer esquinas perfectas: un triángulo 3-4-5 siempre tiene un ángulo recto.</p>
+      <ul class="vars"><li><span class="sym">a, b</span> los dos lados cortos</li><li><span class="sym">c</span> la hipotenusa, frente al ángulo recto</li></ul>
+    </article>
+    <article class="eqc" data-id="circle" id="eq-circle">
+      <div class="eqtop"><span class="no">02</span><span class="tag">Geometría · Arquímedes</span></div>
+      <h3>Área de un círculo</h3>
+      <div class="formula" role="math" aria-label="A es igual a pi r al cuadrado"><i>A</i> = π<i>r</i><sup>2</sup></div>
+      <canvas class="cv" height="220" aria-label="Un círculo cortado en porciones que se reordenan en casi un rectángulo"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>Corta un círculo en porciones finas y colócalas alternando la punta. Forman casi un rectángulo: de ancho, media circunferencia (πr), y de alto, un radio (r). Su área es πr × r = πr². Con más porciones, el rectángulo es más perfecto.</p>
+      <ul class="vars"><li><span class="sym">A</span> área</li><li><span class="sym">r</span> radio</li><li><span class="sym">π</span> aproximadamente 3,14159</li></ul>
+    </article>
+    <article class="eqc" data-id="pi" id="eq-pi">
+      <div class="eqtop"><span class="no">03</span><span class="tag">El número más famoso</span></div>
+      <h3>Qué es π en realidad</h3>
+      <div class="formula" role="math" aria-label="pi es igual a la circunferencia entre el diámetro, aproximadamente 3,14159">π = <span class="frac"><span><i>C</i></span><span><i>d</i></span></span> ≈ 3.14159…</div>
+      <canvas class="cv" height="220" aria-label="Una rueda de una unidad de diámetro rodando una vuelta completa sobre una regla"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>Haz rodar una rueda de exactamente una unidad de diámetro una vuelta completa y avanza algo más de 3,14 unidades. Esa distancia es π, y es la misma para cualquier círculo del universo. Sus cifras nunca terminan ni se repiten; los ordenadores han encontrado más de 300 billones.</p>
+      <ul class="vars"><li><span class="sym">C</span> circunferencia, la distancia alrededor</li><li><span class="sym">d</span> diámetro, la distancia de lado a lado</li></ul>
+    </article>
+    <article class="eqc" data-id="euler" id="eq-euler">
+      <div class="eqtop"><span class="no">04</span><span class="tag">Números complejos · 1748</span></div>
+      <h3>La identidad de Euler</h3>
+      <div class="formula" role="math" aria-label="e elevado a i pi más 1 es igual a 0"><i>e</i><sup><i>i</i>π</sup> + 1 = 0</div>
+      <canvas class="cv" height="220" aria-label="Un punto que gira en un círculo del plano complejo y llega a menos uno a media vuelta"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>Elevar e a una potencia imaginaria te hace girar en un círculo. Gira π (media vuelta) y llegas a −1, así que e<sup>iπ</sup> + 1 = 0. Une cinco de los números más importantes de las matemáticas en una línea corta; por eso se la suele llamar la ecuación más bella.</p>
+      <ul class="vars"><li><span class="sym">e</span> aproximadamente 2,718</li><li><span class="sym">i</span> la raíz cuadrada de −1</li><li><span class="sym">π</span> media vuelta, en radianes</li></ul>
+    </article>
+    <article class="eqc" data-id="sine" id="eq-sine">
+      <div class="eqtop"><span class="no">05</span><span class="tag">Trigonometría</span></div>
+      <h3>De dónde salen las ondas seno</h3>
+      <div class="formula" role="math" aria-label="y es igual al seno de theta"><i>y</i> = sen(<i>θ</i>)</div>
+      <canvas class="cv" height="220" aria-label="Un punto que da vueltas en un círculo, con su altura dibujada como una onda"></canvas>
+      <div class="sl"><label for="sineS">Velocidad <span id="sineV"></span></label><input type="range" id="sineS" min="0.5" max="3" step="0.5" value="1"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Sigue un punto alrededor de un círculo y dibuja solo su altura: obtienes una onda seno. Por eso círculos y ondas aparecen juntos en todas partes, del sonido y la luz a las mareas, los columpios y la corriente alterna.</p>
+      <ul class="vars"><li><span class="sym">θ</span> el ángulo girado</li><li><span class="sym">y</span> la altura del punto</li></ul>
+    </article>
+    <article class="eqc" data-id="fib" id="eq-fib">
+      <div class="eqtop"><span class="no">06</span><span class="tag">Patrones de la naturaleza</span></div>
+      <h3>Fibonacci y el número áureo</h3>
+      <div class="formula" role="math" aria-label="F n es igual a F n menos 1 más F n menos 2; phi es igual a 1 más raíz de 5 entre 2"><i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>−1</sub> + <i>F</i><sub><i>n</i>−2</sub>&nbsp;&nbsp;&nbsp;φ = <span class="frac"><span>1 + <span class="rad">√</span>5</span><span>2</span></span></div>
+      <canvas class="cv" height="220" aria-label="Cuadrados con lados de Fibonacci en espiral hacia fuera, con una curva que los atraviesa"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>Cada número de Fibonacci es la suma de los dos anteriores: 1, 1, 2, 3, 5, 8, 13… Divide cada uno entre el anterior y el resultado se acerca a φ ≈ 1,618, el número áureo. Cuadrados de esos tamaños encajan en una espiral que aparece en girasoles, piñas y conchas.</p>
+      <ul class="vars"><li><span class="sym">F</span> un número de Fibonacci</li><li><span class="sym">φ</span> phi, aproximadamente 1,618</li></ul>
+    </article>
+    <article class="eqc" data-id="tri" id="eq-tri">
+      <div class="eqtop"><span class="no">07</span><span class="tag">El truco de Gauss</span></div>
+      <h3>Sumar de 1 a n</h3>
+      <div class="formula" role="math" aria-label="1 más 2 más hasta n es igual a n por n más 1 entre 2">1 + 2 + … + <i>n</i> = <span class="frac"><span><i>n</i>(<i>n</i> + 1)</span><span>2</span></span></div>
+      <canvas class="cv" height="220" aria-label="Una escalera de puntos, copiada y girada para formar un rectángulo"></canvas>
+      <div class="sl"><label for="triS">n <span id="triV"></span></label><input type="range" id="triS" min="2" max="14" step="1" value="8"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Haz una escalera de 1, 2, 3… n puntos. Cópiala, dale la vuelta y encaja las dos: obtienes un rectángulo de n por n + 1. La escalera es la mitad. Se cuenta que el joven Carl Gauss lo usó para sumar del 1 al 100 en segundos: 5050.</p>
+      <ul class="vars"><li><span class="sym">n</span> el último número</li></ul>
+    </article>
+    <article class="eqc" data-id="geo" id="eq-geo">
+      <div class="eqtop"><span class="no">08</span><span class="tag">Series infinitas</span></div>
+      <h3>Infinitas piezas, un entero</h3>
+      <div class="formula" role="math" aria-label="un medio más un cuarto más un octavo y así sucesivamente es igual a 1"><span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>4</span></span> + <span class="frac"><span>1</span><span>8</span></span> + … = 1</div>
+      <canvas class="cv" height="220" aria-label="Un cuadrado que se llena por mitades: la mitad, luego un cuarto, luego un octavo"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>Llena la mitad de un cuadrado, luego la mitad de lo que queda, luego la mitad de eso. Nunca dejas de añadir piezas, pero nunca te pasas del borde: la suma infinita es exactamente 1. Esta idea, que infinitos pasos pueden dar un total finito, resuelve la antigua paradoja de Zenón sobre Aquiles y la tortuga.</p>
+      
+    </article>
+    <article class="eqc" data-id="quad" id="eq-quad">
+      <div class="eqtop"><span class="no">09</span><span class="tag">Álgebra</span></div>
+      <h3>La fórmula cuadrática</h3>
+      <div class="formula" role="math" aria-label="x es igual a menos b más o menos la raíz cuadrada de b al cuadrado menos 4 a c, todo entre 2 a"><i>x</i> = <span class="frac"><span>−<i>b</i> ± <span class="rad">√</span>(<i>b</i><sup>2</sup> − 4<i>ac</i>)</span><span>2<i>a</i></span></span></div>
+      <canvas class="cv" height="220" aria-label="Una parábola que sube y baja; donde corta el eje x están las soluciones"></canvas>
+      <div class="sl"><label for="quadS">c <span id="quadV"></span></label><input type="range" id="quadS" min="-6" max="6" step="0.5" value="-3"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Cualquier ecuación ax² + bx + c = 0 se resuelve con esta fórmula. Las respuestas están donde la curva y = ax² + bx + c corta el eje x. Cuando lo que hay bajo la raíz es negativo, la curva no toca el eje y no hay soluciones reales.</p>
+      <ul class="vars"><li><span class="sym">a, b, c</span> los números de la ecuación (aquí a = 1, b = −1)</li><li><span class="sym">x</span> las soluciones</li></ul>
+    </article>
+    <article class="eqc" data-id="e" id="eq-e">
+      <div class="eqtop"><span class="no">10</span><span class="tag">Crecimiento · Bernoulli, 1683</span></div>
+      <h3>El número e</h3>
+      <div class="formula" role="math" aria-label="e es igual al límite cuando n tiende a infinito de 1 más 1 entre n, elevado a n, aproximadamente 2,71828"><i>e</i> = lim<sub><i>n</i>→∞</sub> (1 + <span class="frac"><span>1</span><span><i>n</i></span></span>)<sup><i>n</i></sup> ≈ 2.71828</div>
+      <canvas class="cv" height="220" aria-label="Barras que muestran cómo crece 1 cuando los intereses se suman cada vez más a menudo"></canvas>
+      <div class="sl"><label for="eS">Veces al año que se suman intereses <span id="eV"></span></label><input type="range" id="eS" min="0" max="6" step="1" value="2"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Pon 1 € en un banco que paga un 100 % al año. Si te lo pagan una vez, tienes 2 €. Dos veces (50 % cada vez), 2,25 €; cada mes, 2,61 €; cada segundo, 2,718… € Sumarlos más a menudo nunca te hace pasar de e. Por eso e aparece siempre que algo crece de forma continua.</p>
+      <ul class="vars"><li><span class="sym">n</span> cuántas veces se suman los intereses</li><li><span class="sym">e</span> el número de Euler</li></ul>
+    </article>
+    <article class="eqc" data-id="poly" id="eq-poly">
+      <div class="eqtop"><span class="no">11</span><span class="tag">Topología · 1758</span></div>
+      <h3>La fórmula de Euler para poliedros</h3>
+      <div class="formula" role="math" aria-label="V menos A más C es igual a 2"><i>V</i> − <i>E</i> + <i>F</i> = 2</div>
+      <canvas class="cv" height="220" aria-label="Sólidos de alambre girando: tetraedro, cubo, octaedro e icosaedro"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>En cualquier sólido de caras planas sin agujeros, cuenta los vértices (V), las aristas (E, de edges) y las caras (F, de faces). Vértices menos aristas más caras siempre da 2. Aplástalo, estíralo o córtale una esquina y sigue funcionando: un primer atisbo de la rama de las matemáticas llamada topología.</p>
+      <ul class="vars"><li><span class="sym">V</span> vértices (esquinas)</li><li><span class="sym">E</span> aristas</li><li><span class="sym">F</span> caras</li></ul>
+    </article>
+    <article class="eqc" data-id="bell" id="eq-bell">
+      <div class="eqtop"><span class="no">12</span><span class="tag">Estadística · Gauss</span></div>
+      <h3>La campana de Gauss</h3>
+      <div class="formula" role="math" aria-label="la distribución normal: f de x es igual a 1 entre sigma raíz de 2 pi, por e elevado a menos x menos mu al cuadrado entre 2 sigma al cuadrado"><i>f</i>(<i>x</i>) = <span class="frac"><span>1</span><span><i>σ</i><span class="rad">√</span>(2π)</span></span> <i>e</i><sup>−(<i>x</i>−<i>μ</i>)²/2<i>σ</i>²</sup></div>
+      <canvas class="cv" height="220" aria-label="Bolas que rebotan a izquierda o derecha entre clavos y se apilan en forma de campana"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>Deja caer bolas entre filas de clavos y que cada una rebote al azar a izquierda o derecha. La mayoría acaba cerca del centro, unas pocas en los bordes, y los montones forman una campana. Siempre que se suman muchos pequeños efectos al azar, como en las estaturas, las notas o los errores de medida, aparece esta forma.</p>
+      <ul class="vars"><li><span class="sym">μ</span> la media, el pico</li><li><span class="sym">σ</span> cuánto se dispersa</li></ul>
+    </article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <b>Fuentes y lecturas recomendadas</b>
+  <ul><li>Ian Stewart, <i>17 ecuaciones que cambiaron el mundo</i> (2012)</li><li>Steven Strogatz, <i>El placer de la X</i> (2012)</li><li>Paul Lockhart, <i>Medición</i> (2012)</li><li>Euler, <i>Introductio in analysin infinitorum</i> (1748)</li></ul>
+  <p>Las animaciones se dibujan en directo en tu navegador y están simplificadas para mostrar la idea.</p>
+<div class="sitefoot"><span class="sf-l"><span class="sf-t">concepts.how · pronto, más conceptos. · </span><a href="disclaimer.html">Aviso legal</a></span><span>Hecho por <b>Papá</b> para <b>Zara</b></span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function setupCanvas(cv){const d=window.devicePixelRatio||1;const h=+cv.dataset.h||+cv.getAttribute("height");if(!cv.dataset.h){cv.dataset.h=h;cv.style.height=h+"px"}const w=Math.round(cv.getBoundingClientRect().width);const c=cv.getContext("2d");if(cv._w!==w||cv._d!==d){cv._w=w;cv._d=d;cv.width=w*d;cv.height=h*d}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return{c,W:w,H:h}}
+const LANGES=document.documentElement.lang==="es";const LOC=LANGES?"es-ES":"en-US";const fmt=(n,d=0)=>n.toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:d});
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const pp=(t,p)=>{const u=(t%p)/p;return u<.5?u*2:2-u*2};// ping-pong 0..1..0
+let K={};function pal(){K={ink:css("--ink"),acc:css("--accent"),hot:css("--hot"),gold:css("--gold"),good:css("--good"),mut:css("--muted"),line:css("--line"),card:css("--card"),paper:css("--paper"),mono:css("--mono"),body:css("--body")}}
+const D={};
+
+const ln=(c,a,b,x,y,col,w=2)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke();c.lineWidth=1};
+const txt=(c,s,x,y,col,size=13,al="center",wt="")=>{c.fillStyle=col;c.font=`${wt} ${size}px ${K.mono}`;c.textAlign=al;c.fillText(s,x,y)};
+const cfill=(col,a)=>{const m=col.match(/^#([0-9a-f]{6})$/i);if(!m)return col;const n=parseInt(m[1],16);return`rgba(${n>>16},${(n>>8)&255},${n&255},${a})`};
+
+D.pyth={lab:v=>fmt(v,1),draw(c,W,H,t,a){const b=4,cc=Math.hypot(a,b);
+  // points (math, y up): O(0,0) P1(b,0) P2(0,a)
+  const xs=[-a,b+a,0,b],ys=[-b,a+b,a,0];const minx=-a,maxx=b+a,miny=-b,maxy=a+b;const s=Math.min((W-20)/(maxx-minx),(H-20)/(maxy-miny));
+  const ox=(W-(maxx-minx)*s)/2-minx*s,oy=(H+(maxy-miny)*s)/2+miny*s;const P=(x,y)=>[ox+x*s,oy-y*s];
+  const ph=(t%6)/6;const al=k=>.25+.55*Math.max(0,Math.sin(Math.PI*clamp((ph-k*.33)*3)));
+  const poly=(pts,col,a2)=>{c.beginPath();pts.forEach((p,i)=>{const q=P(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath();c.fillStyle=cfill(col,a2);c.fill();c.strokeStyle=col;c.lineWidth=1.5;c.stroke();c.lineWidth=1};
+  poly([[0,0],[0,a],[-a,a],[-a,0]],K.hot,al(0));poly([[0,0],[b,0],[b,-b],[0,-b]],K.acc,al(1));poly([[0,a],[b,0],[b+a,b],[a,a+b]],"#2BB673",al(2));
+  poly([[0,0],[b,0],[0,a]],K.ink,.9);
+  const C=(pts)=>{let x=0,y=0;pts.forEach(p=>{x+=p[0];y+=p[1]});return P(x/pts.length,y/pts.length)};
+  let q=C([[0,0],[0,a],[-a,a],[-a,0]]);txt(c,fmt(a*a,2).replace(/[.,]00$/,""),q[0],q[1]+5,K.ink,13,"center","600");
+  q=C([[0,0],[b,0],[b,-b],[0,-b]]);txt(c,"16",q[0],q[1]+5,K.ink,13,"center","600");
+  q=C([[0,a],[b,0],[b+a,b],[a,a+b]]);txt(c,fmt(cc*cc,2).replace(/[.,]00$/,""),q[0],q[1]+5,K.ink,13,"center","600");
+  return `${fmt(a*a,2).replace(/[.,]00$/,"")} + 16 = ${fmt(cc*cc,2).replace(/[.,]00$/,"")} → c = ${fmt(cc,3)}`}};
+
+D.circle={still:2,draw(c,W,H,t){const n=16,u=reduce?1:ease(pp(t,7)*1.2>1?1:pp(t,7)*1.2);const r=Math.min(H*.36,W*.16);const w=2*Math.PI/n;
+  const cx=W*.5,cy=H*.5;const stripW=Math.PI*r,x0=(W-stripW-r*w/2)/2;
+  for(let k=0;k<n;k++){const up=k%2===0;
+    const a0=k*w+w/2-Math.PI/2; // circle: wedge mid-angle (canvas) for wedge k
+    const ax=cx,ay=cy,ang0=k*w;      // apex at centre, mid direction ang0
+    const bx=x0+(k)*(stripW/n)+r*w/4,by=up?cy-r/2:cy+r/2;const ang1=up?Math.PI/2:-Math.PI/2;
+    const px=ax+(bx-ax)*u,py=ay+(by-ay)*u;let d0=ang0,d1=ang1;while(d1-d0>Math.PI)d1-=2*Math.PI;while(d0-d1>Math.PI)d1+=2*Math.PI;const dir=d0+(d1-d0)*u;
+    c.beginPath();c.moveTo(px,py);c.arc(px,py,r,dir-w/2,dir+w/2);c.closePath();c.fillStyle=k%2?cfill(K.acc,.85):cfill(K.hot,.85);c.fill();c.strokeStyle=K.card;c.stroke()}
+  if(u>.95){txt(c,LANGES?"≈ πr de ancho":"≈ πr wide",W/2,cy+r/2+22,K.mut,12);txt(c,"r",x0-12,cy+4,K.mut,13)}
+  return u>.95?(LANGES?"Área ≈ πr × r = πr²":"Area ≈ πr × r = πr²"):(LANGES?"Cortando el círculo en 16 porciones…":"Cutting the circle into 16 slices…")}};
+
+D.pi={still:3.1,draw(c,W,H,t){let unit=(W-40)/4.2;unit=Math.min(unit,(H-70));const r=unit/2,P=r+14,y0=H-40;const T=5.5,u=reduce?1:clamp((t%(T+1.5))/T);const dist=Math.PI*u;
+  ln(c,P,y0,W-P,y0,K.line,2);for(let k=0;k<=3;k++){const x=P+k*unit;ln(c,x,y0,x,y0+8,K.mut,1.5);txt(c,String(k),x,y0+22,K.mut,12)}
+  const xp=P+Math.PI*unit;ln(c,xp,y0-4,xp,y0+12,K.hot,2);txt(c,"π",xp,y0+26,K.hot,14,"center","700");
+  ln(c,P,y0,P+dist*unit,y0,K.hot,4);
+  const cx=P+dist*unit,cy=y0-r;const rot=dist*2; // angle rolled = distance / r (in units, r=0.5)
+  c.strokeStyle=K.ink;c.lineWidth=2.5;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke();c.lineWidth=1;
+  const mx=cx-Math.sin(rot)*r,my=cy+Math.cos(rot)*r;ln(c,cx,cy,mx,my,K.mut,1.5);c.fillStyle=K.hot;c.beginPath();c.arc(mx,my,5,0,7);c.fill();
+  txt(c,LANGES?"diámetro = 1":"diameter = 1",cx,cy-r-10,K.mut,11);
+  return (LANGES?"Recorrido: ":"Distance rolled: ")+fmt(dist,4)}};
+
+D.euler={still:Math.PI/1.2,draw(c,W,H,t){const R=Math.min(H*.38,W*.3),cx=W/2,cy=H/2;const th=(t*1.2)%(2*Math.PI);
+  ln(c,cx-R-20,cy,cx+R+20,cy,K.line,1.5);ln(c,cx,cy-R-14,cx,cy+R+14,K.line,1.5);txt(c,"1",cx+R+6,cy+16,K.mut,12,"left");txt(c,"−1",cx-R-6,cy+16,K.mut,12,"right");txt(c,"i",cx+8,cy-R-2,K.mut,12,"left");
+  c.strokeStyle=K.mut;c.setLineDash([3,4]);c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();c.setLineDash([]);
+  c.strokeStyle=K.acc;c.lineWidth=3;c.beginPath();c.arc(cx,cy,R*.25,0,-th,true);c.stroke();c.beginPath();c.arc(cx,cy,R,0,-th,true);c.stroke();c.lineWidth=1;
+  const x=cx+Math.cos(th)*R,y=cy-Math.sin(th)*R;ln(c,cx,cy,x,y,K.ink,2);const near=Math.abs(th-Math.PI)<.12;c.fillStyle=near?K.hot:K.acc;c.beginPath();c.arc(x,y,near?9:7,0,7);c.fill();
+  if(near)txt(c,"e^(iπ) = −1",cx-R*.5,cy-14,K.hot,14,"center","700");
+  return `θ = ${fmt(th/Math.PI,2)}π   e^(iθ) = ${fmt(Math.cos(th),2)} ${Math.sin(th)<0?"−":"+"} ${fmt(Math.abs(Math.sin(th)),2)}i`}};
+
+D.sine={lab:v=>"× "+fmt(v,1),draw(c,W,H,t,sp){const R=Math.min(H*.36,W*.14),cx=R+16,cy=H/2;const th=t*sp*1.6;
+  c.strokeStyle=K.line;c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();ln(c,cx+R+14,cy,W-8,cy,K.line,1.5);
+  const x=cx+Math.cos(th)*R,y=cy-Math.sin(th)*R;ln(c,cx,cy,x,y,K.ink,2);
+  const x0=cx+R+14,len=W-8-x0;c.strokeStyle=K.acc;c.lineWidth=2.5;c.beginPath();for(let i=0;i<=len;i++){const a=th-i/len*4*Math.PI;const yy=cy-Math.sin(a)*R;i?c.lineTo(x0+i,yy):c.moveTo(x0,yy)}c.stroke();c.lineWidth=1;
+  c.setLineDash([3,4]);ln(c,x,y,x0,y,K.hot,1.5);c.setLineDash([]);c.fillStyle=K.hot;c.beginPath();c.arc(x,y,6,0,7);c.fill();c.beginPath();c.arc(x0,y,5,0,7);c.fill();
+  return `sin(${fmt(((th%(2*Math.PI))+2*Math.PI)%(2*Math.PI)*180/Math.PI)}°) = ${fmt(Math.sin(th),2)}`}};
+
+D.fib={still:20,draw(c,W,H,t){const F=[1,1,2,3,5,8,13,21];const show=reduce?8:Math.min(8,1+Math.floor((t%14)/1.4));
+  // build square positions in unit coords
+  const sq=[[0,0,1,1,1,Math.PI],[1,0,1,1,1,1.5*Math.PI]];let minx=0,miny=0,maxx=2,maxy=1;
+  for(let i=2;i<F.length;i++){const s=F[i],d=(i-2)%4;let nx,ny,ccx,ccy,a0;
+    if(d===0){nx=minx;ny=maxy;ccx=minx;ccy=maxy;a0=0}else if(d===1){nx=minx-s;ny=miny;ccx=minx;ccy=miny;a0=.5*Math.PI}else if(d===2){nx=minx;ny=miny-s;ccx=maxx;ccy=miny;a0=Math.PI}else{nx=maxx;ny=miny;ccx=maxx;ccy=maxy;a0=1.5*Math.PI}
+    sq.push([nx,ny,s,ccx,ccy,a0]);minx=Math.min(minx,nx);miny=Math.min(miny,ny);maxx=Math.max(maxx,nx+s);maxy=Math.max(maxy,ny+s)}
+  let bx0=1e9,by0=1e9,bx1=-1e9,by1=-1e9;for(let i=0;i<Math.max(3,show);i++){const q=sq[i];bx0=Math.min(bx0,q[0]);by0=Math.min(by0,q[1]);bx1=Math.max(bx1,q[0]+q[2]);by1=Math.max(by1,q[1]+q[2])}const sc=Math.min((W-20)/(bx1-bx0),(H-20)/(by1-by0));const ox=(W-(bx1-bx0)*sc)/2-bx0*sc,oy=(H-(by1-by0)*sc)/2-by0*sc;
+  const cols=[K.hot,K.acc,"#2BB673",K.gold];
+  for(let i=0;i<show;i++){const[sx,sy,s]=sq[i];c.fillStyle=cfill(cols[i%4],.18);c.fillRect(ox+sx*sc,oy+sy*sc,s*sc,s*sc);c.strokeStyle=cfill(cols[i%4],.9);c.lineWidth=1.5;c.strokeRect(ox+sx*sc,oy+sy*sc,s*sc,s*sc);if(s*sc>22)txt(c,String(s),ox+(sx+s/2)*sc,oy+(sy+s/2)*sc+5,K.ink,Math.min(16,s*sc/3),"center","600")}
+  c.strokeStyle=K.ink;c.lineWidth=2.5;for(let i=0;i<show;i++){const q=sq[i];c.beginPath();c.arc(ox+q[3]*sc,oy+q[4]*sc,q[2]*sc,q[5],q[5]+Math.PI/2);c.stroke()}c.lineWidth=1;
+  const k=Math.max(1,show-1);return `${F[k]} ÷ ${F[k-1]} = ${fmt(F[k]/F[k-1],3)}   (φ ≈ ${fmt(1.618,3)})`}};
+
+D.tri={lab:v=>v,reset:true,draw(c,W,H,t,n){const u=reduce?1:ease(pp(t,5)*1.15>1?1:pp(t,5)*1.15);const cell=Math.min((W-30)/(n+2),(H-30)/(n+1.2));const ox=(W-(n+1)*cell)/2,oy=(H-n*cell)/2;
+  for(let row=0;row<n;row++)for(let col=0;col<=row;col++){const x=ox+col*cell,y=oy+(n-1-row)*cell;c.fillStyle=K.acc;c.beginPath();c.arc(x+cell/2,y+cell/2,cell*.36,0,7);c.fill()}
+  // copy flipped: from offset to the right, sliding into place
+  const shift=(1-u)*cell*(n+2)*.5;for(let row=0;row<n;row++)for(let col=row+1;col<=n;col++){const x=ox+col*cell+shift,y=oy+(n-1-row)*cell;c.fillStyle=K.hot;c.globalAlpha=.85;c.beginPath();c.arc(x+cell/2,y+cell/2,cell*.36,0,7);c.fill();c.globalAlpha=1}
+  if(u>.95){c.strokeStyle=K.ink;c.setLineDash([4,4]);c.strokeRect(ox-2,oy-2,(n+1)*cell+4,n*cell+4);c.setLineDash([])}
+  return `1 + 2 + … + ${n} = ${n}×${n+1}÷2 = ${fmt(n*(n+1)/2)}`}};
+
+D.geo={still:20,draw(c,W,H,t){const S=Math.min(H-24,W*.5),ox=(W-S)/2,oy=(H-S)/2;const k=reduce?10:Math.min(10,Math.floor((t%13)/1.1)+1);
+  c.strokeStyle=K.ink;c.lineWidth=2;c.strokeRect(ox,oy,S,S);c.lineWidth=1;
+  let x=ox,y=oy,w=S,h=S,sum=0;const cols=[K.acc,K.hot,"#2BB673",K.gold];
+  for(let i=0;i<k;i++){c.fillStyle=cfill(cols[i%4],.75);if(i%2===0){c.fillRect(x,y,w/2,h);if(w/2>18&&i<5)txt(c,"1/"+Math.pow(2,i+1),x+w/4,y+h/2+5,"#fff",13,"center","600");x+=w/2;w/=2}else{c.fillRect(x,y,w,h/2);if(h/2>18&&i<5)txt(c,"1/"+Math.pow(2,i+1),x+w/2,y+h/4+5,"#fff",12,"center","600");y+=h/2;h/=2}sum+=Math.pow(.5,i+1)}
+  return (LANGES?"Piezas: ":"Pieces: ")+k+(LANGES?"   suma = ":"   sum = ")+fmt(sum,6)}};
+
+D.quad={lab:v=>fmt(v,1),draw(c,W,H,t,cc){const a=1,b=-1;const X0=-5,X1=5,Y0=-7,Y1=14;const X=x=>(x-X0)/(X1-X0)*W,Y=y=>H-(y-Y0)/(Y1-Y0)*H;
+  ln(c,0,Y(0),W,Y(0),K.line,1.5);ln(c,X(0),0,X(0),H,K.line,1.5);
+  c.strokeStyle=K.acc;c.lineWidth=3;c.beginPath();for(let i=0;i<=200;i++){const x=X0+(X1-X0)*i/200,y=a*x*x+b*x+cc;i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))}c.stroke();c.lineWidth=1;
+  const disc=b*b-4*a*cc;const tx=X0+ (X1-X0)*((t*.12)%1);c.fillStyle=K.gold;c.beginPath();c.arc(X(tx),Y(a*tx*tx+b*tx+cc),5,0,7);c.fill();
+  if(disc>=0){const r1=(-b-Math.sqrt(disc))/(2*a),r2=(-b+Math.sqrt(disc))/(2*a);[r1,r2].forEach(r=>{c.fillStyle=K.hot;c.beginPath();c.arc(X(r),Y(0),7,0,7);c.fill()});
+    return `x² − x ${cc<0?"−":"+"} ${fmt(Math.abs(cc),1)} = 0 → x = ${fmt(r1,2)}${disc>0?(LANGES?" o ":" or ")+fmt(r2,2):""}`}
+  return `b² − 4ac = ${fmt(disc,1)} < 0 → ${LANGES?"sin soluciones reales":"no real solutions"}`}};
+
+D.e={lab:v=>{const n=[1,2,4,12,52,365,8760][v];return fmt(n)},draw(c,W,H,t,vi){const ns=[1,2,4,12,52,365,8760];const n=ns[vi];const val=Math.pow(1+1/n,n);
+  const P=30,bw=(W-2*P)/ns.length;const Y=v=>H-26-(v-1)/(1.85)*(H-50);ln(c,P-6,Y(Math.E),W-P+6,Y(Math.E),K.hot,1.5);txt(c,"e",W-P+10,Y(Math.E)+4,K.hot,13,"left","700");
+  const grow=reduce?1:ease(clamp((t%4)/2));
+  ns.forEach((m,i)=>{const v=Math.pow(1+1/m,m);const on=i<=vi;const top=Y(1+(v-1)*(i===vi?grow:1));c.fillStyle=on?(i===vi?K.acc:cfill(K.acc,.45)):cfill(K.mut,.18);c.fillRect(P+i*bw+4,top,bw-8,Y(1)-top+10);
+    txt(c,["1","2","4","12","52","365","8760"][i],P+i*bw+bw/2,H-8,K.mut,10)});
+  return `(1 + 1/${fmt(n)})^${fmt(n)} = ${fmt(val,5)}`}};
+
+const PHI=(1+Math.sqrt(5))/2;
+const SOL=[["Tetrahedron","Tetraedro",[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],4],["Cube","Cubo",[[1,1,1],[1,1,-1],[1,-1,1],[1,-1,-1],[-1,1,1],[-1,1,-1],[-1,-1,1],[-1,-1,-1]],6],["Octahedron","Octaedro",[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],8],["Icosahedron","Icosaedro",(()=>{const v=[];[1,-1].forEach(a=>[PHI,-PHI].forEach(b=>{v.push([0,a,b]);v.push([a,b,0]);v.push([b,0,a])}));return v})(),20]];
+SOL.forEach(s=>{const v=s[2];let md=1e9;for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){const d=Math.hypot(v[i][0]-v[j][0],v[i][1]-v[j][1],v[i][2]-v[j][2]);if(d<md-1e-6)md=d}const e=[];for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){const d=Math.hypot(v[i][0]-v[j][0],v[i][1]-v[j][1],v[i][2]-v[j][2]);if(Math.abs(d-md)<1e-6)e.push([i,j])}s.push(e);const R=Math.max(...v.map(p=>Math.hypot(...p)));s.push(R)});
+D.poly={still:1,draw(c,W,H,t){const k=reduce?1:Math.floor(t/4)%4;const s=SOL[k],v=s[2],e=s[4],R=s[5];const a=t*.7,b=t*.45;const sc=Math.min(W,H)*.36/R;
+  const pr=p=>{let[x,y,z]=p;let x1=x*Math.cos(a)-z*Math.sin(a),z1=x*Math.sin(a)+z*Math.cos(a);let y1=y*Math.cos(b)-z1*Math.sin(b),z2=y*Math.sin(b)+z1*Math.cos(b);return[W/2+x1*sc,H/2+y1*sc,z2]};
+  const P=v.map(pr);e.forEach(([i,j])=>{const z=(P[i][2]+P[j][2])/2;c.strokeStyle=z>0?cfill(K.mut,.45):K.acc;c.lineWidth=z>0?1.5:2.5;c.beginPath();c.moveTo(P[i][0],P[i][1]);c.lineTo(P[j][0],P[j][1]);c.stroke()});c.lineWidth=1;
+  P.forEach(p=>{c.fillStyle=K.hot;c.beginPath();c.arc(p[0],p[1],3.5,0,7);c.fill()});
+  const V=v.length,E=e.length,F=s[3];return `${LANGES?s[1]:s[0]}: ${V} − ${E} + ${F} = ${V-E+F}`}};
+
+D.bell={still:40,draw(c,W,H,t,v,S){const rows=10,bins=rows+1;if(!S.cnt){S.cnt=new Array(bins).fill(0);S.balls=[];S.next=0;S.n=0}
+  if(reduce&&!S.filled){for(let i=0;i<400;i++){let k=0;for(let r=0;r<rows;r++)if(Math.random()<.5)k++;S.cnt[k]++;S.n++}S.filled=1}
+  const top=14,pegH=(H*.5)/rows,cx=W/2,gap=Math.min(W/(bins+2),26);
+  if(!reduce&&t>S.next){S.balls.push({path:Array.from({length:rows},()=>Math.random()<.5?1:-1),t0:t});S.next=t+.12}
+  for(let r=0;r<rows;r++)for(let j=0;j<=r;j++){const x=cx+(j-r/2)*gap,y=top+r*pegH;c.fillStyle=K.mut;c.beginPath();c.arc(x,y,2.2,0,7);c.fill()}
+  const baseY=H-6,maxC=Math.max(8,...S.cnt);const binY=top+rows*pegH;
+  S.cnt.forEach((n,k)=>{const x=cx+(k-rows/2)*gap;const h=(baseY-binY-6)*n/maxC;c.fillStyle=cfill(K.acc,.8);c.fillRect(x-gap*.4,baseY-h,gap*.8,h)});
+  // normal curve
+  if(S.n>20){const mu=rows/2,sd=Math.sqrt(rows)/2;c.strokeStyle=K.hot;c.lineWidth=2;c.beginPath();for(let i=0;i<=100;i++){const kk=-0.5+(bins)*i/100;const y=Math.exp(-((kk-mu)**2)/(2*sd*sd))/(sd*Math.sqrt(2*Math.PI))*S.n;const x=cx+(kk-rows/2)*gap;const yy=baseY-(baseY-binY-6)*y/maxC;i?c.lineTo(x,yy):c.moveTo(x,yy)}c.stroke();c.lineWidth=1}
+  S.balls=S.balls.filter(b=>{const p=(t-b.t0)*7;if(p>=rows){let k=0;b.path.forEach(d=>{if(d>0)k++});S.cnt[k]++;S.n++;return false}const r=Math.floor(p),f=p-r;let pos=0;for(let i=0;i<r;i++)pos+=b.path[i]/2;const nx=pos+b.path[r]/2*f;const x=cx+nx*gap,y=top+(r+f)*pegH-5-Math.sin(f*Math.PI)*6;c.fillStyle=K.gold;c.beginPath();c.arc(x,y,4,0,7);c.fill();return true});
+  if(S.n>1500){S.cnt.fill(0);S.n=0}
+  return (LANGES?"Bolas: ":"Balls: ")+fmt(S.n)}};
+
+// runtime
+pal();
+const RUN=[...document.querySelectorAll(".eqc")].map(el=>{const id=el.dataset.id;const cv=el.querySelector("canvas"),sl=el.querySelector("input[type=range]"),out=el.querySelector(".out");return{id,el,cv,sl,out,t:0,vis:false,state:{}}});
+function frame(r){const f=D[r.id];if(!f)return;const v=r.sl?+r.sl.value:null;const{c,W,H}=setupCanvas(r.cv);const o=f.draw(c,W,H,r.t,v,r.state);if(r.sl&&f.lab)r.el.querySelector("#"+r.id+"V").textContent=f.lab(v);if(o!==undefined&&r.out.innerHTML!==o)r.out.innerHTML=o}
+RUN.forEach(r=>{if(r.sl)r.sl.addEventListener("input",()=>{if(D[r.id].reset)r.state={};frame(r)});r.t=reduce?(D[r.id]&&D[r.id].still||3):0});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const r=RUN.find(x=>x.cv===e.target);r.vis=e.isIntersecting}),{rootMargin:"100px"});RUN.forEach(r=>io.observe(r.cv));
+let last=performance.now();function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;RUN.forEach(r=>{if(r.vis){r.t+=dt;frame(r)}});requestAnimationFrame(loop)}
+RUN.forEach(frame);if(!reduce)requestAnimationFrame(loop);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>RUN.forEach(frame),120)});
+addEventListener("themechange",()=>{pal();RUN.forEach(frame)});
+</script>
+</body>
+</html>

@@ -35,6 +35,8 @@
       wireless: ["No signal unless you say so", "Analytics cookies help us see which pages get used. They stay switched off unless you accept."],
       lightspeed: ["Faster than light? No, just faster than reading this", "Analytics cookies help us see which pages get used. Decide at your own speed."],
       correlation: ["Cookies and better pages: correlated?", "Analytics cookies help us see which pages get used. Accepting doesn’t cause anything bad, we promise."],
+      equations: ["Cookies + you = better pages", "Analytics cookies help us see which explainers people actually use. They only switch on if you say yes."],
+      physics: ["For every cookie, an equal and opposite click", "Analytics cookies help us see which explainers people actually use. They only switch on if you say yes."],
       logic: ["If accept, then cookies", "Accept → analytics cookies help us see which pages get used. ¬Accept → ¬cookies. That’s the whole truth table."]
     },
     es: {
@@ -63,6 +65,8 @@
       wireless: ["Sin señal hasta que tú digas", "Las cookies de analítica nos ayudan a ver qué páginas se usan. Se quedan apagadas a menos que las aceptes."],
       lightspeed: ["¿Más rápido que la luz? No, pero casi", "Las cookies de analítica nos ayudan a ver qué páginas se usan. Decide a tu ritmo."],
       correlation: ["¿Cookies y mejores páginas: correlacionadas?", "Las cookies de analítica nos ayudan a ver qué páginas se usan. Aceptarlas no causa nada malo, lo prometemos."],
+      equations: ["Cookies + tú = mejores páginas", "Las cookies de analítica nos ayudan a ver qué explicaciones se usan de verdad. Solo se activan si dices que sí."],
+      physics: ["A cada cookie, un clic igual y opuesto", "Las cookies de analítica nos ayudan a ver qué explicaciones se usan de verdad. Solo se activan si dices que sí."],
       logic: ["Si aceptas, entonces cookies", "Aceptar → las cookies de analítica nos ayudan a ver qué páginas se usan. ¬Aceptar → ¬cookies. Esa es toda la tabla de verdad."]
     }
   };
