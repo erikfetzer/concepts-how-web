@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Consent Mode v2: everything denied until the visitor accepts -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+try{if(localStorage.getItem('consent')==='granted')gtag('consent','update',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'})}catch(e){}</script>
+<script src="consent.js" defer></script>
+<!-- Google Analytics 4 (respects the consent settings above) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1EL2GJW0J3"></script>
+<script>gtag('js',new Date());gtag('config','G-1EL2GJW0J3');</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T9P7XFHH');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8">
+<style>@media (max-width:1180px){.js .site a.nl{display:none}}@media (max-width:640px){.js .site .wrap:has(a.nl)>.ctl{display:none}}</style>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="theme.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics surprises · concepts.how</title>
+<meta name="description" content="Empty atoms, Earth’s spin, Newton’s cannon, GPS and relativity, long-lived muons, neutron stars, ancient sunlight, lightning, ice and ghostly neutrinos, each animated.">
+<link rel="alternate" hreflang="en" href="https://concepts.how/physicsfacts">
+<link rel="alternate" hreflang="es" href="https://concepts.how/es/physicsfacts">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="concepts.how">
+<meta property="og:title" content="Physics surprises · concepts.how">
+<meta property="og:description" content="Empty atoms, Earth’s spin, Newton’s cannon, GPS and relativity, long-lived muons, neutron stars, ancient sunlight, lightning, ice and ghostly neutrinos, each animated.">
+<meta property="og:url" content="https://concepts.how/physicsfacts">
+<meta property="og:image" content="https://concepts.how/og.png?v=7">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="concepts.how — how they work. Interactive explainers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Physics surprises · concepts.how">
+<meta name="twitter:description" content="Empty atoms, Earth’s spin, Newton’s cannon, GPS and relativity, long-lived muons, neutron stars, ancient sunlight, lightning, ice and ghostly neutrinos, each animated.">
+<meta name="twitter:image" content="https://concepts.how/og.png?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --paper:#F3F5F8; --card:#FFFFFF; --ink:#0E1A2B; --muted:#596579; --line:#D3DAE3;
+  --accent:#1D47F0; --accent-ink:#FFFFFF; --accent-soft:#E4EAFE;
+  --hot:#E4572E; --gold:#D99A0B; --good:#1E8A5A;
+  --display:"Syne","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0A0F17; --card:#111925; --ink:#E7EDF6; --muted:#97A3B6; --line:#243246;
+  --accent:#7E9CFF; --accent-ink:#0A0F17; --accent-soft:#18244A; --hot:#FF7A55; --gold:#F2B134; --good:#4CC38A; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#0A0F17; --card:#111925; --ink:#E7EDF6; --muted:#97A3B6; --line:#243246;
+  --accent:#7E9CFF; --accent-ink:#0A0F17; --accent-soft:#18244A; --hot:#FF7A55; --gold:#F2B134; --good:#4CC38A; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;max-width:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+a{color:var(--accent)}
+.site{border-bottom:1px solid var(--line);background:var(--paper)}
+.site .wrap{display:flex;align-items:center;gap:18px;min-height:52px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.045em;color:var(--ink);text-decoration:none;margin-right:auto}
+.site a.nl{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 0;border-bottom:2px solid transparent}
+.site a.nl:hover{color:var(--ink)}
+.site a.nl[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+/* logarithmic rule: decades of ticks */
+.rule{height:12px;opacity:.5;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 30px,var(--ink) 30px 31px,transparent 31px 48px,var(--ink) 48px 49px,transparent 49px 60px,var(--ink) 60px 61px,transparent 61px 68px,var(--ink) 68px 69px,transparent 69px 100px) bottom/100% 7px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 100px) bottom/100% 12px no-repeat}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.eyebrow b{color:var(--accent);font-weight:600}
+.hero{padding:clamp(24px,4vw,44px) 0 6px}
+.hero h1{font-size:clamp(40px,6.6vw,86px);font-weight:800;letter-spacing:-.035em;margin:12px 0 14px;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{max-width:66ch;color:var(--muted);font-size:17px;margin:0}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.jump a{font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}
+.jump a:hover{border-color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:start;margin-top:22px}
+.cv{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+.pill:hover{border-color:var(--accent)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;min-height:40px;font-weight:500}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px}
+.sl label{display:flex;justify-content:space-between;font-size:14px}
+.sl label span{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.stack{display:grid;gap:14px}
+.callout{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:14px}
+.callout>b:first-child{display:block;margin-bottom:2px}
+.ro{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.ro .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ro .v{font-family:var(--mono);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.big{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.05}
+.obj{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper)}
+.obj .nm{font-family:var(--display);font-size:24px;font-weight:700}
+.obj .sz{font-family:var(--mono);font-size:15px;color:var(--accent);margin:2px 0 6px}
+.obj p{margin:0;font-size:14px}
+section.block{padding-top:clamp(48px,6vw,80px);scroll-margin-top:20px}
+.shead{display:grid;gap:8px;margin-bottom:6px;max-width:74ch}
+.shead h2{font-size:clamp(28px,3.8vw,44px);font-weight:700;letter-spacing:-.02em}
+.shead p{margin:0;color:var(--muted)}
+.cal{margin-top:22px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.mo{position:relative;height:74px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.mo span{position:absolute;left:6px;top:4px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mk{position:absolute;bottom:6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--accent);border:2px solid var(--card);cursor:pointer;padding:0}
+.mk.on{background:var(--hot);transform:scale(1.35)}
+.dec31{margin-top:10px;position:relative;height:56px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.dec31 .lb{position:absolute;left:8px;top:4px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.evlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:8px;margin-top:14px}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.ev:hover,.ev.on{border-color:var(--hot)}
+.ev .d{font-family:var(--mono);font-size:12px;color:var(--hot);grid-row:span 2;align-self:start;min-width:70px;padding-top:2px}
+.ev .t{font-weight:600;font-size:14px}
+.ev .a{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px;margin-top:22px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
+.pc .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pc h3{font-size:21px;font-weight:700}
+.pc .yr{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.pc .stat{font-family:var(--mono);font-size:13px;color:var(--hot)}
+.pc p{margin:0;font-size:14.5px}
+.pie{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:6px}
+.pie i{display:block;height:100%}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;padding-bottom:40px;color:var(--muted);font-size:13px}
+footer ul{padding-left:18px;margin:6px 0 0}
+@media (max-width:960px){.demo{grid-template-columns:1fr}}
+@media (max-width:600px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* game theory */
+.mx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:14px}
+.mx .h{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.mx .h.r{justify-content:flex-start;text-align:left}
+.mx .c{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:12px 8px;display:grid;place-items:center;gap:2px;text-align:center;min-height:84px;position:relative;transition:border-color .2s,background .2s}
+.mx .c.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card));box-shadow:0 0 0 2px var(--gold) inset}
+.mx .c .pp{font-family:var(--display);font-size:clamp(20px,2.6vw,28px);font-weight:700;line-height:1}
+.mx .c small{font-size:12px;color:var(--muted)}
+.you{color:var(--accent)}.them{color:var(--hot)}
+.dots{display:flex;gap:4px;flex-wrap:wrap;min-height:18px}
+.dot{width:16px;height:16px;border-radius:50%;display:inline-block}
+.dot.C{background:var(--accent)}.dot.D{background:var(--hot)}
+.dot.e{border:1.5px dashed var(--line)}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mvbtn{flex:1;min-height:52px;font-size:16px}
+.mvbtn.d{background:var(--hot);border-color:var(--hot);color:#fff}
+.mvbtn.d:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sq{width:100%;max-width:560px;aspect-ratio:1;display:block;border-radius:10px;border:1px solid var(--line);background:var(--paper);margin:0 auto;image-rendering:pixelated}
+.nx{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+.nx .h{font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;overflow-wrap:anywhere}
+.nx .h.r{justify-content:flex-start;text-align:left}
+.nx .h.col{color:var(--hot)}.nx .h.row{color:var(--accent)}
+.nx .c{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;position:relative}
+.nx .c.ne{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:color-mix(in srgb,var(--gold) 12%,var(--card))}
+.nx input{width:100%;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:6px 4px;text-align:center;font-family:var(--mono);font-size:15px;font-weight:600}
+.nx input.a{color:var(--accent)}.nx input.b{color:var(--hot)}
+.nx input.br{border-color:currentColor;box-shadow:0 0 0 1px currentColor inset}
+.nx .tag{position:absolute;top:-9px;right:8px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;background:var(--gold);color:#111;border-radius:4px;padding:1px 5px}
+.bigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mono{font-family:var(--mono)}
+select{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px;max-width:100%;min-width:0}
+@media (max-width:520px){.bigs{grid-template-columns:1fr 1fr}.mx .c{min-height:70px;padding:8px 4px}}
+/* logic */
+.tf{font-family:var(--mono);font-weight:600}
+.tf.t{color:var(--good)}.tf.f{color:var(--hot)}
+.tog{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;background:var(--card);cursor:pointer;font:inherit;color:inherit;min-height:40px}
+.tog b{font-family:var(--mono);font-size:15px}
+.tog span{font-family:var(--mono);font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--hot);color:#fff;min-width:54px;text-align:center}
+.tog[aria-pressed="true"] span{background:var(--good)}
+.opgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.opb{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 4px;cursor:pointer;font:inherit;color:inherit;display:grid;gap:2px;justify-items:center;min-height:58px}
+.opb b{font-family:var(--mono);font-size:20px;line-height:1}
+.opb small{font-size:11px;color:var(--muted);text-align:center}
+.opb[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.mini{border-collapse:collapse;width:100%;font-size:14px}
+.mini th,.mini td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+.mini th{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500}
+.mini tr.on td{background:var(--accent-soft)}
+.scrollx{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.tt{border-collapse:collapse;font-family:var(--mono);font-size:14px;width:100%}
+.tt th{position:sticky;top:0;background:var(--card);font-weight:600;font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tt td{padding:5px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.tt th.res,.tt td.res{background:var(--accent-soft)}
+.tt th.v,.tt td.v{border-right:1px solid var(--line)}
+.tt tr.bad td{background:color-mix(in srgb,var(--hot) 14%,transparent)}
+.tt tr.good td{background:color-mix(in srgb,var(--good) 12%,transparent)}
+.inp{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;font-family:var(--mono);font-size:16px}
+.inp.err{border-color:var(--hot)}
+textarea.inp{resize:vertical;min-height:84px;line-height:1.5}
+.keys{display:flex;flex-wrap:wrap;gap:4px}
+.keys button{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:40px;min-height:38px;font-family:var(--mono);font-size:16px;cursor:pointer}
+.keys button:hover{border-color:var(--accent)}
+.verdict{font-family:var(--display);font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.1}
+.verdict.ok{color:var(--good)}.verdict.no{color:var(--hot)}
+.steps{display:grid;gap:8px;counter-reset:st;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:14.5px;animation:fin .35s ease}
+.steps li::before{content:counter(st);font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.steps li.qed{border-color:var(--good)}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.gate svg{width:100%;height:auto;display:block}
+.people{display:flex;gap:10px;flex-wrap:wrap}
+.who{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px;cursor:pointer;font:inherit;color:inherit;display:grid;justify-items:center;gap:4px;min-width:92px}
+.who .face{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;background:var(--paper);border:2px dashed var(--line)}
+.who.k .face{background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent)}
+.who.v .face{background:var(--hot);color:#fff;border:2px solid var(--hot)}
+.who small{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.say{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:14.5px}
+.say .sp{font-family:var(--display);font-weight:800}
+.say .ck{font-family:var(--mono);font-size:12px;font-weight:600}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px;margin-top:14px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.fc .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fc h3{font-size:19px;font-weight:700}
+.fc .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.fc p{margin:0;font-size:14px}
+.fc .ex{border-left:3px solid var(--line);padding-left:10px;color:var(--muted);font-style:italic}
+.qopt{display:grid;gap:6px}
+.qopt button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.qopt button:hover{border-color:var(--accent)}
+.qopt button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}
+.qopt button.wrong{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 12%,var(--card))}
+.qtext{font-size:17px;font-style:italic;border-left:3px solid var(--accent);padding-left:12px;margin:0}
+.search{width:100%;min-width:0;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:9px 14px;font:inherit}
+.row2{display:flex;flex-wrap:wrap;gap:8px}
+.ghostb{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.ghostb[aria-pressed=true]{border-color:var(--accent)!important;color:var(--accent)!important}
+.k2{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.note{margin:0;color:var(--muted);font-size:14px;line-height:1.5}.note b{color:var(--ink)}
+.wrapseg{flex-wrap:wrap}
+.txt{width:100%;box-sizing:border-box;font:500 15px var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.v.sm{font-size:14px;line-height:1.35;word-break:break-word}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.eqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px}
+.eqc{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:90px}
+.eqc .eqtop{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted)}
+.eqc h3{margin:0;font-family:var(--display);font-size:22px;letter-spacing:-.02em}
+.formula{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;font-size:clamp(24px,4.4vw,32px);line-height:1.3;padding:10px 14px;border-radius:14px;background:var(--accent-soft);text-align:center;overflow-x:auto;white-space:nowrap}
+.formula i{font-style:italic}.formula sup{font-size:.6em}.formula sub{font-size:.6em}
+.formula .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;margin:0 .1em}.formula .frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.formula .rad{font-family:-apple-system,"Segoe UI","DejaVu Sans",sans-serif;font-style:normal;font-size:.9em;margin-right:.02em}
+.eqc .cv{border-radius:14px;background:var(--paper)}
+.eqc .out{font:600 14px var(--mono);min-height:1.4em;color:var(--ink)}
+.eqc p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
+.vars{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.vars .sym{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:16px;color:var(--ink);margin-right:2px}
+</style>
+
+<style>.sitefoot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:nowrap;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:13px;color:var(--muted)}.sitefoot:only-child{border-top:0;margin-top:0;padding-top:0}.sitefoot b{color:var(--ink);font-weight:600}.sitefoot>span{white-space:nowrap}.sitefoot a{color:inherit;text-decoration:underline;text-underline-offset:2px}.sitefoot a:hover{color:var(--accent)}@media (max-width:640px){.sitefoot .sf-t{display:none}}@media (max-width:400px){.sitefoot{font-size:12px;gap:8px}}@media (max-width:350px){.sitefoot{font-size:11px}}</style>  <script defer src="/_vercel/insights/script.js"></script>
+<style>.lp{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.lp a{display:grid;place-items:center;min-width:34px;height:32px;padding:0 8px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-decoration:none;border:0}.lp a:hover{color:var(--ink)}.lp a[aria-current=true]{background:var(--ink);color:var(--paper)}.lp a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ctl{display:inline-flex;gap:8px;align-items:center}@media (max-width:640px){.site .ctl{margin-left:auto}.site .wrap{row-gap:4px;padding-bottom:8px}}</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T9P7XFHH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav class="site" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="concepts.how home">concepts<span style="color:var(--accent)">.</span>how</a>
+    <a class="nl" href="units.html">Units</a>
+    <a class="nl" href="voting.html">Voting</a>
+    <a class="nl" href="time.html">Time</a>
+    <a class="nl" href="blockchain.html">Blockchain</a>
+    <a class="nl" href="quantum.html">Quantum</a>
+    <a class="nl" href="dimensions.html">Dimensions</a>
+    <a class="nl" href="universe.html">Universe</a>
+    <a class="nl" href="gametheory.html">Game theory</a>
+    <a class="nl" href="logic.html">Logic</a>
+    <a class="nl" href="probability.html">Probability</a>
+    <a class="nl" href="correlation.html">Correlation</a>
+    <a class="nl" href="equations.html">Maths equations</a>
+    <a class="nl" href="mathfacts.html">Maths surprises</a>
+    <a class="nl" href="codes.html">Codes</a>
+    <a class="nl" href="infinity.html">Infinity</a>
+    <a class="nl" href="language.html">Language</a>
+    <a class="nl" href="maps.html">Maps</a>
+    <a class="nl" href="money.html">Money</a>
+    <a class="nl" href="light.html">Light & color</a>
+    <a class="nl" href="lightspeed.html">Speed of light</a>
+    <a class="nl" href="physics.html">Physics laws</a>
+    <a class="nl" href="physicsfacts.html" aria-current="page">Physics surprises</a>
+    <a class="nl" href="algorithms.html">Algorithms</a>
+    <a class="nl" href="mind.html">Biases & the mind</a>
+    <a class="nl" href="music.html">Music & sound</a>
+    <a class="nl" href="evolution.html">Evolution</a>
+    <a class="nl" href="internet.html">Internet</a>
+    <a class="nl" href="wireless.html">Wireless</a>
+    <span class="ctl"><span class="lp" role="group" aria-label="Language"><a href="physicsfacts.html" lang="en" hreflang="en" aria-current="true" title="English">EN</a><a href="es/physicsfacts.html" lang="es" hreflang="es" aria-current="false" title="Español">ES</a></span><span data-theme-picker></span></span>
+  </div>
+</nav>
+<div class="rule" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow"><b>Physics surprises</b> · real, and really strange</div>
+    <h1>The universe is weirder <em>than it feels.</em></h1>
+    <p class="lede">Your atoms are almost empty, you’re racing round at over 1,000 km/h, your phone depends on Einstein and ghost particles are passing through you right now. Every card is true, with an animation to show it.</p>
+    <nav class="jump" aria-label="On this page"><a href="#eq-atom">Empty atoms</a><a href="#eq-spin">Earth’s spin</a><a href="#eq-cannon">Orbits</a><a href="#eq-gps">GPS & relativity</a><a href="#eq-muon">Muons</a><a href="#eq-neutron">Neutron stars</a><a href="#eq-photon">Sunlight’s journey</a><a href="#eq-water">A glass of water</a><a href="#eq-lightning">Lightning</a><a href="#eq-glow">You’re radioactive</a><a href="#eq-ice">Ice floats</a><a href="#eq-neutrino">Neutrinos</a></nav>
+  </header>
+  <section class="block" aria-label="Surprises">
+    <div class="eqgrid">
+    <article class="eqc" data-id="atom" id="eq-atom">
+      <div class="eqtop"><span class="no">01</span><span class="tag">Atoms</span></div>
+      <h3>You are mostly empty space</h3>
+      <div class="formula" role="math" aria-label="the nucleus is about one hundred thousandth of the width of the atom">nucleus ≈ <span class="frac"><span>1</span><span>100,000</span></span> of the atom</div>
+      <canvas class="cv" height="240" aria-label="Zooming into an atom: a fuzzy electron cloud with a nucleus too small to see until the very end"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>Almost all of an atom’s mass sits in its nucleus, which is about 100,000 times narrower than the atom. If the nucleus were a marble, the atom would be about a kilometre across, with only a haze of electrons in between. Things feel solid because electrons push back on each other, not because atoms are full.</p>
+      
+    </article>
+    <article class="eqc" data-id="spin" id="eq-spin">
+      <div class="eqtop"><span class="no">02</span><span class="tag">Motion</span></div>
+      <h3>You’re moving incredibly fast</h3>
+      <div class="formula" role="math" aria-label="1,670 kilometres per hour times the cosine of latitude">1,670 km/h × cos(latitude)</div>
+      <canvas class="cv" height="240" aria-label="A spinning globe with a dot riding round at the chosen latitude"></canvas>
+      <div class="sl"><label for="spinS">Latitude <span id="spinV"></span></label><input type="range" id="spinS" min="0" max="90" step="5" value="40"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Standing still, you’re riding the spinning Earth: about 1,670 km/h at the equator, less as you go towards the poles. At Denver’s latitude it’s about 1,280 km/h, faster than a jet airliner. On top of that, Earth orbits the Sun at about 107,000 km/h. You don’t feel it because it’s smooth and steady.</p>
+      
+    </article>
+    <article class="eqc" data-id="cannon" id="eq-cannon">
+      <div class="eqtop"><span class="no">03</span><span class="tag">Newton · 1687</span></div>
+      <h3>Orbiting is falling and missing</h3>
+      <div class="formula" role="math" aria-label="about 7.7 kilometres per second gives an orbit"><i>v</i> ≈ 7.7 km/s → orbit</div>
+      <canvas class="cv" height="260" aria-label="Newton’s cannonball fired sideways from high above Earth at different speeds"></canvas>
+      <div class="sl"><label for="cannonS">Launch speed (km/s) <span id="cannonV"></span></label><input type="range" id="cannonS" min="5" max="11.5" step="0.25" value="7.75"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Fire a cannonball sideways and it curves down to the ground. Fire it faster and it lands further away. At about 7.7 km/s, the ground curves away as fast as the ball falls, so it falls forever: that’s an orbit. Astronauts on the space station still feel about 90% of Earth’s gravity; they float because they’re falling around Earth with the station.</p>
+      
+    </article>
+    <article class="eqc" data-id="gps" id="eq-gps">
+      <div class="eqtop"><span class="no">04</span><span class="tag">Einstein · 1905, 1915</span></div>
+      <h3>Your phone needs relativity</h3>
+      <div class="formula" role="math" aria-label="plus 38 microseconds a day is about 11 kilometres of error">+38 µs a day ≈ 11 km of error</div>
+      <canvas class="cv" height="220" aria-label="A map pin and a GPS estimate drifting further away as uncorrected satellite clocks run fast"></canvas>
+      <div class="sl"><label for="gpsS">Days without correction <span id="gpsV"></span></label><input type="range" id="gpsS" min="1" max="30" step="1" value="1"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>GPS satellites move fast (which slows their clocks) and sit high up in weaker gravity (which speeds them up more). Overall they gain about 38 microseconds a day. Light travels about 300 metres per microsecond, so if engineers ignored Einstein, your map would drift by around 10 km every day.</p>
+      <ul class="vars"><li><span class="sym">µs</span> a microsecond, a millionth of a second</li></ul>
+    </article>
+    <article class="eqc" data-id="muon" id="eq-muon">
+      <div class="eqtop"><span class="no">05</span><span class="tag">Special relativity</span></div>
+      <h3>Particles that live longer by moving fast</h3>
+      <div class="formula" role="math" aria-label="t prime equals gamma t"><i>t</i>′ = γ<i>t</i></div>
+      <canvas class="cv" height="260" aria-label="Two columns of atmosphere: a muon falling without and with time dilation"></canvas>
+      <div class="sl"><label for="muonS">Muon speed <span id="muonV"></span></label><input type="range" id="muonS" min="0" max="5" step="1" value="3"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Cosmic rays make muons about 15 km up. A muon lives about 2.2 millionths of a second, which at nearly light speed is only enough for roughly 600 metres. Yet huge numbers reach the ground. Their clocks run slow because they move so fast, so they live many times longer from our point of view.</p>
+      <ul class="vars"><li><span class="sym">γ</span> how much time stretches at that speed</li></ul>
+    </article>
+    <article class="eqc" data-id="neutron" id="eq-neutron">
+      <div class="eqtop"><span class="no">06</span><span class="tag">Astrophysics</span></div>
+      <h3>A teaspoon heavier than humanity</h3>
+      <div class="formula" role="math" aria-label="one teaspoon is about three billion tonnes">1 teaspoon ≈ 3,000,000,000 t</div>
+      <canvas class="cv" height="220" aria-label="A balance with a glowing teaspoon of neutron star on one side outweighing piles representing everyone on Earth"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>When a giant star collapses, its core can crush into a ball of neutrons only about 20 km across but heavier than the Sun. A teaspoon of it would weigh roughly 3 billion tonnes: several times more than all 8 billion people on Earth put together.</p>
+      
+    </article>
+    <article class="eqc" data-id="photon" id="eq-photon">
+      <div class="eqtop"><span class="no">07</span><span class="tag">The Sun</span></div>
+      <h3>Sunlight is ancient</h3>
+      <div class="formula" role="math" aria-label="from the core to the surface takes thousands of years">core → surface: thousands of years</div>
+      <canvas class="cv" height="240" aria-label="A light particle zigzagging randomly out of the Sun, then flying straight to Earth"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>Light made in the Sun’s core is absorbed and re-emitted countless times, bouncing in random directions. Estimates for how long energy takes to work its way to the surface range from about ten thousand to over a hundred thousand years. Then it crosses to Earth in just 8 minutes 20 seconds.</p>
+      
+    </article>
+    <article class="eqc" data-id="water" id="eq-water">
+      <div class="eqtop"><span class="no">08</span><span class="tag">Atoms</span></div>
+      <h3>More molecules than oceans have glasses</h3>
+      <div class="formula" role="math" aria-label="8 times 10 to the 24 is greater than 5 times 10 to the 21">8 × 10<sup>24</sup> &gt; 5 × 10<sup>21</sup></div>
+      <canvas class="cv" height="220" aria-label="A glass of jiggling water molecules beside bars comparing two huge numbers"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>One glass of water holds about 8 million billion billion molecules. All the oceans on Earth hold about 5 thousand billion billion glasses. So there are over a thousand times more molecules in your glass than glasses in the sea. Molecules are that small.</p>
+      
+    </article>
+    <article class="eqc" data-id="lightning" id="eq-lightning">
+      <div class="eqtop"><span class="no">09</span><span class="tag">Temperature</span></div>
+      <h3>Lightning is hotter than the Sun’s surface</h3>
+      <div class="formula" role="math" aria-label="about 30,000 kelvin versus 5,800 kelvin">≈ 30,000 K vs 5,800 K</div>
+      <canvas class="cv" height="220" aria-label="A lightning bolt flashing beside temperature bars for a room, lava, the Sun’s surface and lightning"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>A lightning bolt heats the air around it to about 30,000 °C in a fraction of a second, around five times hotter than the surface of the Sun. The air expands so suddenly that it makes a shock wave: that’s thunder.</p>
+      <ul class="vars"><li><span class="sym">K</span> kelvin: degrees above absolute zero</li></ul>
+    </article>
+    <article class="eqc" data-id="glow" id="eq-glow">
+      <div class="eqtop"><span class="no">10</span><span class="tag">Radioactivity</span></div>
+      <h3>You are slightly radioactive</h3>
+      <div class="formula" role="math" aria-label="about 8,000 decays per second">≈ 8,000 decays per second</div>
+      <canvas class="cv" height="220" aria-label="A body outline with tiny flashes showing atoms decaying inside it"></canvas>
+      <div class="sl"><label for="glowS">Body mass <span id="glowV"></span></label><input type="range" id="glowS" min="20" max="120" step="5" value="70"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>Your body contains tiny amounts of naturally radioactive potassium and carbon, the same as all living things. In an adult, roughly 8,000 of those atoms decay every second. It’s completely normal and harmless, and it’s why bananas, which are rich in potassium, are slightly radioactive too.</p>
+      
+    </article>
+    <article class="eqc" data-id="ice" id="eq-ice">
+      <div class="eqtop"><span class="no">11</span><span class="tag">Water</span></div>
+      <h3>Ice floats, and lakes survive</h3>
+      <div class="formula" role="math" aria-label="ice 0.92 grams per cubic centimetre is less than water 1.00">ice 0.92 g/cm³ &lt; water 1.00 g/cm³</div>
+      <canvas class="cv" height="240" aria-label="A frozen lake in cross-section: ice on top, 4 degree water at the bottom, fish swimming"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>Almost every substance is denser as a solid than as a liquid, but water is weird: ice is about 9% lighter than water, so it floats. Water is densest at 4 °C, so in winter that water sinks to the bottom while ice forms a lid on top. Lakes freeze from the top down, and fish survive underneath.</p>
+      
+    </article>
+    <article class="eqc" data-id="neutrino" id="eq-neutrino">
+      <div class="eqtop"><span class="no">12</span><span class="tag">Particle physics</span></div>
+      <h3>Ghost particles pass through you</h3>
+      <div class="formula" role="math" aria-label="about 65 billion per square centimetre per second">≈ 65 billion per cm² per second</div>
+      <canvas class="cv" height="220" aria-label="Neutrinos from the Sun streaming straight through a thumbnail-sized square"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>The Sun pours out neutrinos, tiny particles that barely interact with anything. About 65 billion pass through every square centimetre of you each second, roughly your thumbnail, day and night, because they go straight through the Earth too. Over your whole life, perhaps one will hit an atom in your body.</p>
+      
+    </article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <b>Sources and further reading</b>
+  <ul><li>NASA, <i>Earth fact sheet</i> and <i>Sun fact sheet</i></li><li>Neil Ashby, “Relativity in the Global Positioning System”, <i>Living Reviews in Relativity</i> (2003)</li><li>Frisch &amp; Smith, “Measurement of the relativistic time dilation using μ-mesons” (1963)</li><li>NOAA National Severe Storms Laboratory, lightning basics</li><li>U.S. Geological Survey, how much water is there on Earth</li><li>John Bahcall, <i>Neutrino Astrophysics</i></li><li>Health Physics Society, radioactivity in the human body</li></ul>
+  <p>Figures are rounded and animations are not to scale: the photon’s path is far shorter than the real one and the muon, cannon and GPS drift are sped up so you can watch them.</p>
+<div class="sitefoot"><span class="sf-l"><span class="sf-t">concepts.how · more concepts to come. · </span><a href="disclaimer.html">Disclaimer</a></span><span>Built by <b>Dad</b> for <b>Zara</b></span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function setupCanvas(cv){const d=window.devicePixelRatio||1;const h=+cv.dataset.h||+cv.getAttribute("height");if(!cv.dataset.h){cv.dataset.h=h;cv.style.height=h+"px"}const w=Math.round(cv.getBoundingClientRect().width);const c=cv.getContext("2d");if(cv._w!==w||cv._d!==d){cv._w=w;cv._d=d;cv.width=w*d;cv.height=h*d}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return{c,W:w,H:h}}
+const LANGES=document.documentElement.lang==="es";const LOC=LANGES?"es-ES":"en-US";const fmt=(n,d=0)=>n.toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:d});
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const pp=(t,p)=>{const u=(t%p)/p;return u<.5?u*2:2-u*2};// ping-pong 0..1..0
+let K={};function pal(){K={ink:css("--ink"),acc:css("--accent"),hot:css("--hot"),gold:css("--gold"),good:css("--good"),mut:css("--muted"),line:css("--line"),card:css("--card"),paper:css("--paper"),mono:css("--mono"),body:css("--body")}}
+const D={};
+
+const ln=(c,a,b,x,y,col,w=2)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke();c.lineWidth=1};
+const txt=(c,s,x,y,col,size=13,al="center",wt="")=>{c.fillStyle=col;c.font=`${wt} ${size}px ${K.mono}`;c.textAlign=al;c.fillText(s,x,y)};
+const cfill=(col,a)=>{const m=col.match(/^#([0-9a-f]{6})$/i);if(!m)return col;const n=parseInt(m[1],16);return`rgba(${n>>16},${(n>>8)&255},${n&255},${a})`};
+const sci=(x,d=1)=>{const e=Math.floor(Math.log10(x));return `${fmt(x/10**e,d)} × 10<sup>${e}</sup>`};
+
+D.atom={still:5,draw(c,W,H,t){const u=reduce?1:ease(pp(t,12));const z=10**(5*u);const cx=W/2,cy=H/2,base=Math.min(W,H)*.42,ra=base*z;
+  if(ra<4*W){const g=c.createRadialGradient(cx,cy,0,cx,cy,ra);g.addColorStop(0,cfill(K.acc,.3));g.addColorStop(1,cfill(K.acc,0));c.fillStyle=g;c.beginPath();c.arc(cx,cy,ra,0,7);c.fill();
+    for(let k=0;k<6;k++){const a=t*1.3+k*1.05,r=ra*(.45+.12*(k%3));const x=cx+Math.cos(a)*r,y=cy+Math.sin(a*1.1)*r*.8;if(x>-5&&x<W+5&&y>-5&&y<H+5){c.fillStyle=K.acc;c.beginPath();c.arc(x,y,3,0,7);c.fill()}}}
+  else{c.fillStyle=cfill(K.acc,.05);c.fillRect(0,0,W,H)}
+  const rn=Math.max(ra/1e5,.8);c.fillStyle=K.hot;c.beginPath();c.arc(cx,cy,rn,0,7);c.fill();
+  if(rn<6){c.strokeStyle=K.hot;c.beginPath();c.arc(cx,cy,10,0,7);c.stroke();txt(c,LANGES?"núcleo":"nucleus",cx+14,cy-12,K.hot,11,"left")}
+  return `${LANGES?"zoom":"zoom"} × ${fmt(z)}`}};
+
+D.spin={lab:v=>v+"°",draw(c,W,H,t,lat){const R=Math.min(W*.3,H*.42),cx=W*.36,cy=H/2,d=Math.PI/180;
+  c.fillStyle=cfill("#3B7FD9",.25);c.beginPath();c.arc(cx,cy,R,0,7);c.fill();c.strokeStyle=K.line;c.stroke();
+  c.strokeStyle=cfill(K.acc,.35);for(let k=0;k<12;k++){const lam=(k*30+t*25)%360*d;if(Math.cos(lam)<0)continue;c.beginPath();for(let p=-90;p<=90;p+=6){const x=cx+R*Math.cos(p*d)*Math.sin(lam),y=cy-R*Math.sin(p*d);p===-90?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
+  const yl=cy-R*Math.sin(lat*d),hw=R*Math.cos(lat*d);c.strokeStyle=K.hot;c.lineWidth=2;c.beginPath();c.ellipse(cx,yl,Math.max(hw,.5),Math.max(hw*.15,.5),0,0,Math.PI);c.stroke();c.lineWidth=1;
+  const ph=(t*.8)%(2*Math.PI);const x=cx+hw*Math.sin(ph-Math.PI/2+Math.PI/2)*1,dx=Math.sin(ph);const px=cx+hw*Math.cos(ph),py=yl+hw*.15*Math.sin(ph);
+  if(Math.sin(ph)>0){c.fillStyle=K.hot;c.beginPath();c.arc(px,py,6,0,7);c.fill()}
+  const v=1670*Math.cos(lat*d);const bx=W*.72,bw=W*.22,bh=H*.7,by=(H-bh)/2;c.fillStyle=cfill(K.mut,.15);c.fillRect(bx,by,bw,bh);c.fillStyle=K.hot;c.fillRect(bx,by+bh*(1-v/1670),bw,bh*v/1670);
+  txt(c,fmt(v)+" km/h",bx+bw/2,by-6,K.ink,12,"center","600");
+  return `${lat}°: ${fmt(v)} km/h (${fmt(v*.6214)} mph)`}};
+
+D.cannon={lab:v=>fmt(v,2),reset:true,draw(c,W,H,t,v0,S){const Re=6371,mu=398600,r0=Re+400;if(!S.p){S.p=[0,r0];S.v=[v0,0];S.trail=[[0,r0]];S.lt=t;S.done=0;S.st=""}
+  let dt=Math.min(.05,t-S.lt);S.lt=t;if(reduce)dt=0;
+  if(!S.done){const n=60,h=dt*1100/n;for(let k=0;k<n;k++){const r=Math.hypot(...S.p);const a=-mu/r**3;S.v[0]+=a*S.p[0]*h;S.v[1]+=a*S.p[1]*h;S.p[0]+=S.v[0]*h;S.p[1]+=S.v[1]*h;const rr=Math.hypot(...S.p);if(rr<Re){S.done=t;S.st="crash";break}if(rr>Re*5){S.done=t;S.st="esc";break}}S.trail.push([S.p[0],S.p[1]]);if(S.trail.length>500)S.trail.shift()}
+  else if(t-S.done>1.5){S.p=null;return ""}
+  const sc=Math.min(W,H)*.33/Re,cx=W/2,cy=H/2+Re*sc*.1;
+  c.fillStyle=cfill("#3B7FD9",.35);c.beginPath();c.arc(cx,cy,Re*sc,0,7);c.fill();
+  c.fillStyle=K.mut;c.beginPath();c.moveTo(cx-10,cy-Re*sc+2);c.lineTo(cx,cy-r0*sc);c.lineTo(cx+10,cy-Re*sc+2);c.fill();
+  c.strokeStyle=K.hot;c.lineWidth=2;c.beginPath();S.trail.forEach(([x,y],i)=>{const X=cx+x*sc,Y=cy-y*sc;i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();c.lineWidth=1;
+  c.fillStyle=K.ink;c.beginPath();c.arc(cx+S.p[0]*sc,cy-S.p[1]*sc,4,0,7);c.fill();
+  const vc=Math.sqrt(mu/r0),ve=Math.sqrt(2*mu/r0);const kind=v0<vc-.1?(LANGES?"cae a la Tierra":"falls back to Earth"):v0<ve?(LANGES?"en órbita":"in orbit"):(LANGES?"escapa de la Tierra":"escapes Earth");
+  return `${fmt(v0,2)} km/s (${fmt(v0*3600)} km/h): ${kind}`}};
+
+D.gps={lab:v=>v,draw(c,W,H,t,days){const f=reduce?1:clamp((t%6)/5);const dtus=38.6*days*f,err=dtus*.2998;const max=38.6*days*.2998;
+  const sc=(W*.7)/max,x0=W*.14,y0=H/2;c.strokeStyle=cfill(K.mut,.2);for(let x=0;x<W;x+=24)ln(c,x,0,x,H,cfill(K.mut,.15),1);for(let y=0;y<H;y+=24)ln(c,0,y,W,y,cfill(K.mut,.15),1);
+  c.fillStyle=K.good;c.beginPath();c.arc(x0,y0,8,0,7);c.fill();txt(c,LANGES?"tú":"you",x0,y0+24,K.good,11,"center","600");
+  const gx=x0+err*sc;ln(c,x0,y0,gx,y0,K.hot,2);c.fillStyle=K.hot;c.beginPath();c.arc(gx,y0-10,8,0,7);c.fill();c.beginPath();c.moveTo(gx-7,y0-6);c.lineTo(gx,y0+4);c.lineTo(gx+7,y0-6);c.fill();
+  txt(c,"GPS",gx,y0-24,K.hot,11,"center","600");
+  return `${fmt(days*f*24,0)} h: ${LANGES?"relojes":"clocks"} +${fmt(dtus,1)} µs → ${LANGES?"error":"error"} ${fmt(err,1)} km`}};
+
+const MS=[.9,.99,.995,.998,.999,.9999];
+D.muon={lab:v=>fmt(MS[v],4).replace(/0+$/,"")+" c",draw(c,W,H,t,i){const b=MS[i],g=1/Math.sqrt(1-b*b),d0=b*.29979*2.197,d1=g*d0;const top=14,bot=H-22,L=15,sc=(bot-top)/L;
+  const fall=reduce?L:(t%4)/3*L;const cols=[[W*.28,d0,LANGES?"sin relatividad":"without relativity"],[W*.72,d1,LANGES?"con relatividad":"with relativity"]];
+  cols.forEach(([x,d,l])=>{c.fillStyle=cfill("#3B7FD9",.12);c.fillRect(x-40,top,80,bot-top);ln(c,x-50,bot,x+50,bot,"#2BB673",3);txt(c,l,x,bot+16,K.mut,11);
+    const pos=Math.min(fall,d,L);const y=top+pos*sc;if(fall>=d&&d<L){c.strokeStyle=K.hot;c.beginPath();c.arc(x,y,6+4*((t*5)%1),0,7);c.stroke();txt(c,"✕",x,y+4,K.hot,12)}else{c.fillStyle=K.hot;c.beginPath();c.arc(x,y,5,0,7);c.fill()}});
+  for(let k=0;k<=15;k+=5){txt(c,(15-k)+" km",8,top+k*sc+4,K.mut,10,"left")}
+  return `γ = ${fmt(g,1)} · ${fmt(d0,2)} km → ${fmt(d1,1)} km ${LANGES?"de media":"on average"}`}};
+
+D.neutron={draw(c,W,H,t){const a=.18+(reduce?0:.02*Math.sin(t*1.5));const cx=W/2,cy=H*.55,L=Math.min(W*.4,150);
+  ln(c,cx,cy,cx,H-14,K.mut,4);c.save();c.translate(cx,cy);c.rotate(-a);ln(c,-L,0,L,0,K.ink,4);
+  const gl=8+Math.sin(t*4)*2;c.fillStyle=cfill(K.gold,.35);c.beginPath();c.arc(-L+10,-14,gl+6,0,7);c.fill();c.fillStyle=K.gold;c.beginPath();c.ellipse(-L+10,-12,10,5,0,0,7);c.fill();ln(c,-L+18,-12,-L+40,-18,K.mut,3);
+  for(let k=0;k<5;k++){const x=L-50+(k%3)*18,y=-14-Math.floor(k/3)*18;c.fillStyle=cfill(K.acc,.7);c.beginPath();c.arc(x,y,8,0,7);c.fill()}
+  c.restore();txt(c,LANGES?"1 cucharadita":"1 teaspoon",cx-L*Math.cos(a)+10,cy+L*Math.sin(a)+22,K.ink,11,"center","600");txt(c,LANGES?"toda la humanidad × 5":"all of humanity × 5",cx+L*Math.cos(a)-30,cy-L*Math.sin(a)-58,K.mut,11);
+  return `${LANGES?"≈ 3 mil millones de toneladas":"≈ 3 billion tonnes"} · ${LANGES?"humanidad ≈ 0,5 mil millones t":"all people ≈ 0.5 billion t"}`}};
+
+D.photon={draw(c,W,H,t,v,S){const R=Math.min(H*.42,W*.32),cx=R+14,cy=H/2,ex=W-24;if(!S.p){S.p=[0,0];S.tr=[[0,0]];S.n=0;S.lt=t;S.out=0}
+  const dt=Math.min(.05,t-S.lt);S.lt=t;
+  if(!S.out){const k=reduce?0:Math.max(1,Math.round(dt*160));for(let i=0;i<k;i++){const a=Math.random()*7;S.p=[S.p[0]+Math.cos(a)*R/22,S.p[1]+Math.sin(a)*R/22];S.n++;S.tr.push(S.p);if(Math.hypot(...S.p)>R){S.out=t;break}}if(S.tr.length>900)S.tr.splice(0,S.tr.length-900)}
+  const g=c.createRadialGradient(cx,cy,0,cx,cy,R);g.addColorStop(0,"rgba(255,220,120,.9)");g.addColorStop(1,"rgba(242,183,5,.55)");c.fillStyle=g;c.beginPath();c.arc(cx,cy,R,0,7);c.fill();
+  c.strokeStyle=cfill(K.hot,.7);c.lineWidth=1;c.beginPath();S.tr.forEach(([x,y],i)=>{i?c.lineTo(cx+x,cy+y):c.moveTo(cx+x,cy+y)});c.stroke();
+  c.fillStyle="#3B7FD9";c.beginPath();c.arc(ex,cy,7,0,7);c.fill();txt(c,LANGES?"Tierra":"Earth",ex,cy+22,K.mut,10);
+  let msg=`${LANGES?"rebotes":"bounces"}: ${fmt(S.n)}`;
+  if(S.out){const u=clamp((t-S.out)/1.2);const [px,py]=[cx+S.p[0],cy+S.p[1]];ln(c,px,py,px+(ex-px)*u,py+(cy-py)*u,K.gold,2);if(u>=1){msg+=LANGES?" · ¡llegó en 8 min 20 s!":" · arrived in 8 min 20 s!";if(t-S.out>3)S.p=null}}
+  else{c.fillStyle=K.hot;c.beginPath();c.arc(cx+S.p[0],cy+S.p[1],3.5,0,7);c.fill()}
+  return msg}};
+
+D.water={still:4,draw(c,W,H,t,v,S){if(!S.m){S.m=Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()*7])}
+  const gx=18,gw=Math.min(W*.3,110),gy=18,gh=H-36;c.strokeStyle=K.ink;c.lineWidth=2.5;c.beginPath();c.moveTo(gx,gy);c.lineTo(gx+8,gy+gh);c.lineTo(gx+gw-8,gy+gh);c.lineTo(gx+gw,gy);c.stroke();c.lineWidth=1;
+  S.m.forEach(m=>{const x=gx+12+m[0]*(gw-24)+Math.sin(t*9+m[2])*2,y=gy+14+m[1]*(gh-22)+Math.cos(t*8+m[2])*2;c.fillStyle=K.acc;c.beginPath();c.arc(x,y,3,0,7);c.fill()});
+  const u=reduce?1:ease(clamp((t%7)/4));const bx=gx+gw+24,bw=W-bx-16,lo=0,hi=25;
+  [[8.4e24,LANGES?"moléculas en un vaso":"molecules in a glass",K.acc],[5.3e21,LANGES?"vasos en los océanos":"glasses in the oceans","#2BB673"]].forEach(([n,l,col],i)=>{const y=H/2-34+i*52,e=Math.log10(n)*u;c.fillStyle=cfill(K.mut,.15);c.fillRect(bx,y,bw,20);c.fillStyle=col;c.fillRect(bx,y,bw*e/hi,20);txt(c,`${l}: 10^${fmt(e,1)}`,bx,y-6,K.ink,11,"left","600")});
+  return `8 × 10<sup>24</sup> ÷ 5 × 10<sup>21</sup> ≈ ${fmt(1600)} ×`}};
+
+const TEMPS=[[293,"room","habitación"],[1400,"lava","lava"],[5800,"Sun’s surface","superficie del Sol"],[30000,"lightning","rayo"]];
+D.lightning={draw(c,W,H,t,v,S){const u=reduce?1:ease(clamp((t%7)/3));const P=14,bx=W*.32,bw=W-bx-P-50,rh=(H-2*P)/4;
+  TEMPS.forEach(([k,en,es],i)=>{const y=P+i*rh+6,w=bw*k/30000*u;c.fillStyle=i===3?K.gold:i===2?"#F28C28":i===1?K.hot:K.mut;c.fillRect(bx,y+12,Math.max(w,2),rh-26);txt(c,LANGES?es:en,bx,y+8,K.ink,11,"left","600");txt(c,fmt(k*Math.min(1,u*1.0))+" K",bx+Math.max(w,2)+6,y+rh/2+2,K.mut,10,"left")});
+  const fl=(t%2.3)<.18;const cy_=Math.floor(t/2.3);if(fl||reduce){if(!S.b||S.cy!==cy_){S.cy=cy_;S.b=[];let x=W*.15,y=6;while(y<H-10){const nx=x+(Math.random()-.5)*28,ny=y+12+Math.random()*14;S.b.push([x,y,nx,ny]);x=nx;y=ny}}
+    S.b.forEach(([a,b2,x,y])=>{ln(c,a,b2,x,y,cfill(K.gold,.4),7);ln(c,a,b2,x,y,K.gold,2.5)})}
+  return `${LANGES?"rayo":"lightning"} ≈ 30.000 K ≈ 5 × ${LANGES?"la superficie del Sol":"the Sun’s surface"}`.replace("30.000",LANGES?"30.000":"30,000")}};
+
+D.glow={lab:v=>v+" kg",draw(c,W,H,t,m,S){const rate=8000*m/70;if(!S.f){S.f=[];S.lt=t}const dt=Math.min(.05,t-S.lt);S.lt=t;const cx=W/2,s=Math.min(H/200,W/160)*(0.75+0.25*Math.sqrt(m/70));
+  c.fillStyle=cfill(K.mut,.18);c.beginPath();c.arc(cx,24*s+8,16*s,0,7);c.fill();c.beginPath();c.roundRect?c.roundRect(cx-28*s,44*s+8,56*s,80*s,14*s):c.rect(cx-28*s,44*s+8,56*s,80*s);c.fill();c.fillRect(cx-24*s,118*s+8,20*s,60*s);c.fillRect(cx+4*s,118*s+8,20*s,60*s);c.fillRect(cx-42*s,48*s+8,12*s,60*s);c.fillRect(cx+30*s,48*s+8,12*s,60*s);
+  const n=reduce?0:dt*rate/60;let k=Math.floor(n)+(Math.random()<n%1?1:0);while(k--){S.f.push([cx+(Math.random()-.5)*52*s,8+(30+Math.random()*130)*s,t])}
+  S.f=S.f.filter(f=>t-f[2]<.4);S.f.forEach(([x,y,b])=>{const a=1-(t-b)/.4;c.fillStyle=`rgba(46,204,113,${a})`;c.beginPath();c.arc(x,y,2+3*(1-a),0,7);c.fill()});
+  return `≈ ${fmt(Math.round(rate/100)*100)} ${LANGES?"desintegraciones por segundo":"decays per second"} · ${sci(rate*86400)} ${LANGES?"al día":"a day"}`}};
+
+D.ice={draw(c,W,H,t,v,S){const top=40,iceh=16,bot=H-8;
+  c.fillStyle=cfill(K.mut,.06);c.fillRect(0,0,W,top);for(let k=0;k<14;k++){const x=(k*67+t*12*(1+k%3))%W,y=(k*23+t*20)%top;c.fillStyle=K.mut;c.beginPath();c.arc(x,y,1.5,0,7);c.fill()}
+  const g=c.createLinearGradient(0,top,0,bot);g.addColorStop(0,"rgba(120,190,255,.25)");g.addColorStop(1,"rgba(30,90,200,.45)");c.fillStyle=g;c.fillRect(0,top,W,bot-top);
+  c.fillStyle="rgba(220,240,255,.95)";c.fillRect(0,top,W,iceh);c.strokeStyle=K.line;c.strokeRect(0,top,W,iceh);
+  txt(c,"−10 °C",W-10,top-8,K.mut,11,"right");txt(c,LANGES?"hielo 0 °C":"ice 0 °C",W-10,top+12,K.ink,11,"right","600");txt(c,"1 °C",W-10,top+iceh+18,K.ink,11,"right");txt(c,"4 °C",W-10,bot-8,K.ink,11,"right","600");
+  for(let k=0;k<3;k++){const x=((t*(18+k*9)+k*140)%(W+60))-30,y=top+iceh+30+k*((bot-top-iceh-50)/3)+Math.sin(t*2+k)*4;c.fillStyle=[K.hot,K.gold,"#2BB673"][k];c.beginPath();c.ellipse(x,y,12,6,0,0,7);c.fill();c.beginPath();c.moveTo(x-11,y);c.lineTo(x-19,y-6);c.lineTo(x-19,y+6);c.fill()}
+  return `${LANGES?"hielo":"ice"} 0,917 · ${LANGES?"agua a 4 °C":"water at 4 °C"} 1,000 g/cm³`.replace(/0,917|1,000/g,m=>LANGES?m:m.replace(",","."))}};
+
+D.neutrino={draw(c,W,H,t,v,S){if(!S.p){S.p=Array.from({length:90},()=>[Math.random()*W,Math.random()*H,.6+Math.random()*.8])}
+  const g=c.createRadialGradient(-30,H/2,0,-30,H/2,H*.7);g.addColorStop(0,"rgba(255,200,60,.8)");g.addColorStop(1,"rgba(255,200,60,0)");c.fillStyle=g;c.fillRect(0,0,W,H);
+  const s=Math.min(H*.55,120),x0=W/2-s/2,y0=H/2-s/2;c.fillStyle=cfill(K.mut,.12);c.fillRect(x0,y0,s,s);c.strokeStyle=K.ink;c.lineWidth=2;c.strokeRect(x0,y0,s,s);c.lineWidth=1;txt(c,"1 cm²",W/2,y0+s+16,K.mut,11);
+  S.p.forEach(p=>{if(!reduce){p[0]+=p[2]*7;if(p[0]>W){p[0]=-5;p[1]=Math.random()*H}}ln(c,p[0]-10,p[1],p[0],p[1],cfill(K.acc,.6),1.5)});
+  const n=t*6.5e10;return `${LANGES?"Por tu uña desde que abriste esto":"Through your thumbnail since you opened this"}: ${n<1?"0":sci(n)}`}};
+
+// runtime
+pal();
+const RUN=[...document.querySelectorAll(".eqc")].map(el=>{const id=el.dataset.id;const cv=el.querySelector("canvas"),sl=el.querySelector("input[type=range]"),out=el.querySelector(".out");return{id,el,cv,sl,out,t:0,vis:false,state:{}}});
+function frame(r){const f=D[r.id];if(!f)return;const v=r.sl?+r.sl.value:null;const{c,W,H}=setupCanvas(r.cv);const o=f.draw(c,W,H,r.t,v,r.state);if(r.sl&&f.lab)r.el.querySelector("#"+r.id+"V").textContent=f.lab(v);if(o!==undefined&&r.out.innerHTML!==o)r.out.innerHTML=o}
+RUN.forEach(r=>{if(r.sl)r.sl.addEventListener("input",()=>{if(D[r.id].reset)r.state={};frame(r)});r.t=reduce?(D[r.id]&&D[r.id].still||3):0});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const r=RUN.find(x=>x.cv===e.target);r.vis=e.isIntersecting}),{rootMargin:"100px"});RUN.forEach(r=>io.observe(r.cv));
+let last=performance.now();function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;RUN.forEach(r=>{if(r.vis){r.t+=dt;frame(r)}});requestAnimationFrame(loop)}
+RUN.forEach(frame);if(!reduce)requestAnimationFrame(loop);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>RUN.forEach(frame),120)});
+addEventListener("themechange",()=>{pal();RUN.forEach(frame)});
+</script>
+</body>
+</html>

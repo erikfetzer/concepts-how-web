@@ -37,14 +37,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:title" content="concepts.how">
 <meta property="og:description" content="Explicaciones interactivas de grandes ideas: qué es cada concepto y cómo funciona. Unidades métricas, métodos de votación y más.">
 <meta property="og:url" content="https://concepts.how/es/">
-<meta property="og:image" content="https://concepts.how/og.png?v=6">
+<meta property="og:image" content="https://concepts.how/og.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="concepts.how: cómo funcionan. Explicaciones interactivas de unidades métricas, votación, tiempo, blockchain y física cuántica.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="concepts.how">
 <meta name="twitter:description" content="Explicaciones interactivas de grandes ideas: qué es cada concepto y cómo funciona. Unidades métricas, métodos de votación y más.">
-<meta name="twitter:image" content="https://concepts.how/og.png?v=6">
+<meta name="twitter:image" content="https://concepts.how/og.png?v=7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -140,6 +140,8 @@ a.tile:hover .go::after{transform:translateX(4px)}
 .corrt{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent)}.corrt svg{width:150px;height:80px}
 .eqt{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:34px}.eqt sup{font-size:.55em}
 .pht{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent)}.pht svg{width:150px;height:80px}
+.mft{position:absolute;inset:0;display:grid;place-items:center;align-content:center;color:var(--accent);font-family:Georgia,"Times New Roman",serif;font-size:36px;line-height:1}.mft sup{font-size:.5em}.mft small{font:600 11px var(--mono);color:var(--muted);margin-top:6px}
+.pft{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent)}.pft svg{width:150px;height:80px}
 .hyper i+i{width:30px;height:30px;border-color:#E4572E;transform:rotate(12deg)}
 footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:40px;color:var(--muted);font-size:13px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -428,6 +430,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="tags"><span>Newton</span><span>Ondas</span><span>E = mc²</span></div>
       </div>
       <span class="go">Abrir Física</span>
+    </a>
+    <a class="tile" href="mathfacts.html">
+      <div class="no"><span>27</span><span>Cierto pero increíble</span></div>
+      <div>
+        <div class="inst" aria-hidden="true"><div class="mft"><span>2<sup>42</sup></span><small>pliegues → Luna</small></div></div>
+        <h2 style="margin-top:16px">Sorpresas matemáticas</h2>
+        <p>La paradoja del cumpleaños, Monty Hall, papel doblado hasta la Luna, barajas únicas, Collatz, la espiral de primos y más, todo animado.</p>
+        <div class="tags"><span>Monty Hall</span><span>Primos</span><span>Fractales</span></div>
+      </div>
+      <span class="go">Abrir Sorpresas</span>
+    </a>
+    <a class="tile" href="physicsfacts.html">
+      <div class="no"><span>28</span><span>Real y muy raro</span></div>
+      <div>
+        <div class="inst" aria-hidden="true"><div class="pft"><svg viewBox="0 0 150 80" aria-hidden="true"><circle cx="75" cy="40" r="30" fill="currentColor" opacity=".12"/><circle cx="75" cy="40" r="20" fill="currentColor" opacity=".12"/><circle cx="75" cy="40" r="2.5" fill="#E4572E"/><circle cx="101" cy="30" r="3.5" fill="currentColor"/><circle cx="58" cy="60" r="3.5" fill="currentColor"/></svg></div></div>
+        <h2 style="margin-top:16px">Sorpresas de la física</h2>
+        <p>Átomos vacíos, el giro de la Tierra, el cañón de Newton, el GPS y Einstein, estrellas de neutrones, luz solar antigua, rayos y neutrinos fantasma, todo animado.</p>
+        <div class="tags"><span>Átomos</span><span>Relatividad</span><span>Neutrinos</span></div>
+      </div>
+      <span class="go">Abrir Sorpresas</span>
     </a>
   </div>
 <script>(function(){var g=document.querySelector("main .grid");if(!g)return;var t=[].slice.call(g.querySelectorAll(":scope>a.tile"));for(var i=t.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=t[i];t[i]=t[j];t[j]=x}t.forEach(function(el,k){g.appendChild(el);var n=el.querySelector(".no span");if(n)n.textContent=(k<9?"0":"")+(k+1)})})();</script>
