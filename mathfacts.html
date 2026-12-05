@@ -319,7 +319,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="eyebrow"><b>Maths surprises</b> · true, but hard to believe</div>
     <h1>Maths is stranger <em>than it looks.</em></h1>
     <p class="lede">Shared birthdays, a game show that fools almost everyone, paper that folds to the Moon and a pattern nobody can prove. Every card here is true, and each one comes with an animation so you can watch it happen.</p>
-    <nav class="jump" aria-label="On this page"><a href="#eq-bday">Birthdays</a><a href="#eq-monty">Monty Hall</a><a href="#eq-fold">Paper folding</a><a href="#eq-chess">Chessboard</a><a href="#eq-shuffle">Shuffles</a><a href="#eq-collatz">Collatz</a><a href="#eq-buffon">Buffon’s needle</a><a href="#eq-ulam">Prime spiral</a><a href="#eq-benford">Benford’s law</a><a href="#eq-rope">Rope</a><a href="#eq-koch">Snowflake</a><a href="#eq-pascal">Pascal</a></nav>
+    <nav class="jump" aria-label="On this page"><a href="#eq-bday">Birthdays</a><a href="#eq-monty">Monty Hall</a><a href="#eq-fold">Paper folding</a><a href="#eq-chess">Chessboard</a><a href="#eq-shuffle">Shuffles</a><a href="#eq-collatz">Collatz</a><a href="#eq-buffon">Buffon’s needle</a><a href="#eq-ulam">Prime spiral</a><a href="#eq-benford">Benford’s law</a><a href="#eq-rope">Rope</a><a href="#eq-koch">Snowflake</a><a href="#eq-pascal">Pascal</a><a href="#eq-gambler">Gambler’s fallacy</a><a href="#eq-twokids">Boy or girl</a></nav>
   </header>
   <section class="block" aria-label="Surprises">
     <div class="eqgrid">
@@ -441,6 +441,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sl"><label for="pascalS">Rows <span id="pascalV"></span></label><input type="range" id="pascalS" min="0" max="3" step="1" value="2"></div>
       <div class="out" aria-live="polite"></div>
       <p>In Pascal’s triangle each number is the sum of the two above it. Colour in only the odd numbers and a famous fractal appears: the Sierpiński triangle, made of triangles inside triangles forever. Nothing about adding numbers hints that this pattern is waiting there.</p>
+      
+    </article>
+    <article class="eqc" data-id="gambler" id="eq-gambler">
+      <div class="eqtop"><span class="no">13</span><span class="tag">Probability</span></div>
+      <h3>Coins have no memory</h3>
+      <div class="formula" role="math" aria-label="the chance of heads after 4 heads in a row is one half">P(heads | 4 heads in a row) = ½</div>
+      <canvas class="cv" height="220" aria-label="A stream of coin flips, with runs of four heads highlighted and a bar tracking what came next"></canvas>
+      
+      <div class="out" aria-live="polite"></div>
+      <p>After four heads in a row, tails feels “due”. It isn’t: the coin doesn’t know what it did before, so the next flip is still 50–50. Casinos love this mistake. Watch thousands of flips: every time four heads come up in a row, the bar records what happened next, and it hovers around 50%.</p>
+      <ul class="vars"><li><span class="sym">|</span> “given that”</li></ul>
+    </article>
+    <article class="eqc" data-id="twokids" id="eq-twokids">
+      <div class="eqtop"><span class="no">14</span><span class="tag">Probability · 1959</span></div>
+      <h3>The two-child puzzle</h3>
+      <div class="formula" role="math" aria-label="if at least one is a girl, the chance both are girls is one third">at least one girl → both girls ⅓</div>
+      <canvas class="cv" height="240" aria-label="A grid of random two-child families; ones that don’t fit the clue fade out and two-girl families are outlined"></canvas>
+      <div class="sl"><label for="twokidsS">What you’re told <span id="twokidsV"></span></label><input type="range" id="twokidsS" min="0" max="1" step="1" value="0"></div>
+      <div class="out" aria-live="polite"></div>
+      <p>A family has two children and you’re told at least one is a girl. What’s the chance both are? Most people say ½, but it’s ⅓: the families that fit are girl–girl, girl–boy and boy–girl, equally likely. Now change the clue to “the older one is a girl” and it really is ½. A tiny change in wording changes the answer.</p>
       
     </article>
     </div>
@@ -565,6 +585,25 @@ D.pascal={lab:v=>PR[v],reset:true,draw(c,W,H,t,ri){const N=PR[ri];const k=reduce
     lastRow=row;const nr=[1n];for(let i=1;i<row.length;i++)nr.push(row[i-1]+row[i]);nr.push(1n);row=nr}
   const odd=lastRow.filter(x=>x%2n===1n).length;
   return `${LANGES?"fila":"row"} ${k-1}: ${odd} ${LANGES?"de":"of"} ${k} ${LANGES?"números son impares":"numbers are odd"}`}};
+D.gambler={draw(c,W,H,t,v,S){if(!S.f){S.f=[];S.n=0;S.h=0;S.lt=t;S.run=0}
+  const bgN=reduce?20000:Math.round(Math.min(.05,t-S.lt)*400);for(let i=0;i<bgN;i++){const x=Math.random()<.5;if(S.run>=4){S.n++;if(x)S.h++}S.run=x?S.run+1:0}
+  const k=reduce?60:Math.floor(t*8)-Math.floor(S.lt*8);S.lt=t;for(let i=0;i<k;i++){S.f.push(Math.random()<.5);if(S.f.length>2000)S.f.splice(0,1000)}
+  const N=Math.min(S.f.length,W<420?14:20),r=Math.min(12,(W-28)/(W<420?14:20)/2-1),y=H*.3;const st=S.f.length-N;
+  for(let i=0;i<N;i++){const j=st+i,h=S.f[j];let run=0;for(let q=j-1;q>=0&&S.f[q];q--)run++;const after=run>=4;const x=14+r+i*(2*r+2);
+    if(after){c.strokeStyle=K.gold;c.lineWidth=2;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.lineWidth=1}
+    c.fillStyle=h?K.acc:cfill(K.mut,.35);c.beginPath();c.arc(x,y,r,0,7);c.fill();txt(c,h?(LANGES?"C":"H"):(LANGES?"X":"T"),x,y+4,"#fff",Math.max(8,r),"center","600")}
+  const f=S.n?S.h/S.n:.5,bx=14,bw=W-28,by=H*.62;c.fillStyle=cfill(K.mut,.15);c.fillRect(bx,by,bw,24);c.fillStyle=K.acc;c.fillRect(bx,by,bw*f,24);c.setLineDash([4,4]);ln(c,bx+bw/2,by-8,bx+bw/2,by+32,K.ink,1.5);c.setLineDash([]);
+  txt(c,LANGES?"tras 4 caras seguidas, la siguiente es cara:":"after 4 heads in a row, the next is heads:",bx,by-10,K.ink,11,"left","600");txt(c,"50%",bx+bw/2,by+46,K.mut,10);
+  return `${fmt(S.n)} ${LANGES?"rachas de 4 caras":"runs of 4 heads"} → ${LANGES?"cara":"heads"} ${fmt(f*100,1)}%`}};
+
+D.twokids={lab:v=>v?(LANGES?"la mayor es niña":"the older one is a girl"):(LANGES?"al menos una es niña":"at least one is a girl"),reset:true,draw(c,W,H,t,q,S){const cols=W<420?10:14,rows=6,P=Math.floor(t/2.4);
+  if(S.p!==P){S.p=P;S.fam=Array.from({length:cols*rows},()=>[Math.random()<.5,Math.random()<.5]);S.fam.forEach(([a,b])=>{const fit=q?a:(a||b);if(fit){S.fit=(S.fit||0)+1;if(a&&b)S.gg=(S.gg||0)+1}})}
+  const cw=(W-20)/cols,ch=(H-40)/rows,r=Math.min(cw/5,ch/3.4);
+  S.fam.forEach(([a,b],i)=>{const x=10+(i%cols)*cw+cw/2,y=8+Math.floor(i/cols)*ch+ch/2;const fit=q?a:(a||b);c.globalAlpha=fit?1:.18;
+    if(fit&&a&&b){c.strokeStyle=K.gold;c.lineWidth=2;c.strokeRect(x-cw/2+3,y-ch/2+3,cw-6,ch-6);c.lineWidth=1}
+    [[a,x-r*1.2],[b,x+r*1.2]].forEach(([g,xx])=>{c.fillStyle=g?K.hot:K.acc;c.beginPath();c.arc(xx,y,r,0,7);c.fill()});c.globalAlpha=1});
+  const ly=H-14;c.fillStyle=K.hot;c.beginPath();c.arc(16,ly-4,5,0,7);c.fill();txt(c,LANGES?"niña":"girl",26,ly,K.mut,11,"left");c.fillStyle=K.acc;c.beginPath();c.arc(80,ly-4,5,0,7);c.fill();txt(c,LANGES?"niño":"boy",90,ly,K.mut,11,"left");txt(c,LANGES?"mayor · menor":"older · younger",W-12,ly,K.mut,11,"right");
+  return `${LANGES?"familias que encajan":"families that fit"}: ${fmt(S.fit||0)} · ${LANGES?"dos niñas":"both girls"}: ${fmt((S.gg||0)/(S.fit||1)*100,1)}%`}};
 
 // runtime
 pal();
