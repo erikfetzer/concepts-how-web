@@ -16,7 +16,7 @@ A static site with no build step. Every page is a self-contained HTML file.
 | The universe | `universe.html` | Powers-of-ten zoom, cosmic calendar, black-hole size calculator, expanding-space demo, bestiary of weird objects, big open questions |
 | Game theory | `gametheory.html` | Play the prisoner’s dilemma, Axelrod tournament with evolution, Nowak–May spatial game, Nash equilibrium explorer, guess ⅔ of the average |
 | Logic | `logic.html` | Operators with Venn diagrams, truth table builder, argument validity checker, five proofs with a picture proof, full-adder logic gates, knights and knaves, 28 fallacies with a quiz |
-| Probability | `probability.html` | Monty Hall with N doors and 1,000-game simulation, birthday paradox curve and random rooms, animated Galton board, coin-flip law of large numbers, Bayes medical-test grid |
+| Probability | `probability.html` | Monty Hall with N doors and 1,000-game simulation, birthday paradox curve and random rooms, animated Galton board, coin-flip law of large numbers, Bayes medical-test grid, Monte Carlo (dart-throwing π estimate with convergence chart, simulated commute to school with late-arrival odds) |
 | Codes & encryption | `codes.html` | Caesar wheel, frequency-analysis cracker, Vigenère with flattened frequencies, SHA-256 avalanche, Diffie–Hellman paint mixing and numbers, toy RSA |
 | Infinity | `infinity.html` | Hilbert’s hotel animation, Cantor zigzag through the fractions, interactive diagonal argument, convergent and divergent series, Mandelbrot zoom, “which infinity is bigger” quiz |
 | Language | `language.html` | Indo-European cognate explorer, Zipf’s law on any text, name in Greek/Cyrillic/Braille/Morse/NATO/binary with Morse audio, English–Spanish false friends quiz |

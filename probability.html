@@ -272,6 +272,11 @@ textarea.inp{resize:vertical;min-height:84px;line-height:1.5}
 .strip i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:600 9px/1 var(--mono);font-style:normal;color:#fff}
 .strip i.h{background:var(--accent)}.strip i.t{background:var(--hot)}
 @media (min-width:900px){.bday{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.mcsub{font-family:var(--display);font-size:20px;letter-spacing:-.01em;margin:30px 0 4px}
+.mcsub+p{margin:0;color:var(--muted);max-width:68ch}
+#montecarlo .bigs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#montecarlo .row{flex-wrap:wrap}
 </style>
 
 <style>.sitefoot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:nowrap;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:13px;color:var(--muted)}.sitefoot:only-child{border-top:0;margin-top:0;padding-top:0}.sitefoot b{color:var(--ink);font-weight:600}.sitefoot>span{white-space:nowrap}.sitefoot a{color:inherit;text-decoration:underline;text-underline-offset:2px}.sitefoot a:hover{color:var(--accent)}@media (max-width:640px){.sitefoot .sf-t{display:none}}@media (max-width:400px){.sitefoot{font-size:12px;gap:8px}}@media (max-width:350px){.sitefoot{font-size:11px}}</style>  <script defer src="/_vercel/insights/script.js"></script>
@@ -322,7 +327,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="eyebrow"><b>Probability</b> · chance, risk, surprise</div>
     <h1>Your gut is bad at odds. <em>Let’s prove it.</em></h1>
     <p class="lede">Probability is the maths of uncertainty: how likely things are, and how to update when you learn something new. It runs weather forecasts, insurance, medicine, games and machine learning. It’s also full of results that feel wrong until you run the experiment yourself, so here you can run them a thousand times.</p>
-    <nav class="jump" aria-label="On this page"><a href="#monty">Monty Hall</a><a href="#birthday">Birthday paradox</a><a href="#galton">Galton board</a><a href="#coins">Coin flips</a><a href="#bayes">Medical tests</a><a href="#ideas">Key ideas</a></nav>
+    <nav class="jump" aria-label="On this page"><a href="#monty">Monty Hall</a><a href="#birthday">Birthday paradox</a><a href="#galton">Galton board</a><a href="#coins">Coin flips</a><a href="#bayes">Medical tests</a><a href="#montecarlo">Monte Carlo</a><a href="#ideas">Key ideas</a></nav>
   </header>
 
   <!-- ============ 1. Monty Hall ============ -->
@@ -444,6 +449,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="sl"><label for="ySpec">Clears healthy people (specificity) <span id="ySpecV">90%</span></label><input type="range" id="ySpec" min="50" max="100" step="0.5" value="90"></div>
         <div><span class="lbl">If you test positive, chance you have it</span><div class="verdict" id="yOut"></div></div>
         <p id="yWhy" style="margin:0;font-size:14.5px"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. Monte Carlo ============ -->
+  <section class="block" id="montecarlo" aria-labelledby="mcH">
+    <div class="shead">
+      <span class="eyebrow">Demo 6 · simulate</span>
+      <h2 id="mcH">Monte Carlo: when maths is hard, roll the dice</h2>
+      <p>Some questions are too messy to solve with a formula. The Monte Carlo method cheats brilliantly: simulate the random thing thousands of times and count what happens. It’s named after the casino in Monaco, and it now runs weather forecasts, space missions, video-game lighting and bank risk models.</p>
+    </div>
+    <h3 class="mcsub">1 · Find π by throwing darts</h3>
+    <p>Throw darts at random into a square with a quarter circle drawn in it. The circle covers π/4 of the square, so the share of darts that land inside, times 4, estimates π. No geometry needed, just chance.</p>
+    <div class="demo">
+      <div class="panel stack">
+        <canvas class="cv" id="pCv" height="300" aria-label="Darts landing in a square; those inside the quarter circle are blue"></canvas>
+        <canvas class="cv" id="pCv2" height="120" aria-label="The π estimate settling down as more darts are thrown"></canvas>
+      </div>
+      <div class="panel stack">
+        <div class="row"><button class="btn" id="p1">Throw 1</button><button class="btn" id="p100">Throw 100</button><button class="btn" id="p10k">Throw 10,000</button><button class="btn ghost" id="pAuto" data-a="Keep throwing" data-s="Stop">Keep throwing</button><button class="btn ghost" id="pReset">Reset</button></div>
+        <div class="bigs">
+          <div class="ro"><div class="k">Darts</div><div class="v" id="pN">0</div></div>
+          <div class="ro"><div class="k">Inside</div><div class="v" id="pIn">–</div></div>
+          <div class="ro"><div class="k">π ≈</div><div class="v" id="pEst">–</div></div>
+        </div>
+        <div class="callout"><b>Why it’s slow but sure</b>The error shrinks like 1 ÷ √darts. Ten times more accuracy needs a hundred times more darts. That’s why real Monte Carlo runs use millions of samples, and why computers made it practical.</div>
+      </div>
+    </div>
+    <h3 class="mcsub">2 · Will you make it on time?</h3>
+    <p>Your trip to school has a walk (5–8 minutes), a wait for the bus (0–12 minutes) and a ride (15–25 minutes), and 1 morning in 10 there’s extra traffic. When should you leave? Adding up best and worst cases gives a range, not an answer. Simulate thousands of mornings instead.</p>
+    <div class="demo">
+      <div class="panel stack">
+        <canvas class="cv" id="tCv" height="300" aria-label="Histogram of simulated trip times, with late arrivals in red"></canvas>
+      </div>
+      <div class="panel stack">
+        <div class="sl"><label for="tLeave">Leave this many minutes before the bell <span id="tLeaveV">35 min</span></label><input type="range" id="tLeave" min="25" max="55" value="35"></div>
+        <div class="row"><button class="btn" id="t1">Simulate 1 morning</button><button class="btn" id="t10k">Simulate 10,000 mornings</button><button class="btn ghost" id="tReset">Reset</button></div>
+        <div class="bigs">
+          <div class="ro"><div class="k">Mornings</div><div class="v" id="tN">0</div></div>
+          <div class="ro"><div class="k">Late</div><div class="v" id="tLate">–</div></div>
+          <div class="ro"><div class="k">Average trip</div><div class="v" id="tAvg">–</div></div>
+        </div>
+        <div class="callout"><b>Where it came from</b>In 1946 the mathematician Stanisław Ulam was recovering from an illness and playing solitaire. He wondered what share of games could be won, and realised it was easier to play hundreds and count than to work it out. With John von Neumann at Los Alamos, he turned the idea into a method for physics problems too hard to solve on paper.</div>
       </div>
     </div>
   </section>
@@ -612,10 +660,46 @@ $("#ideaGrid").innerHTML=IDEAS.map(a=>`<article class="pc"><div class="top"><h3>
 $("#histGrid").innerHTML=HIST.map(a=>`<article class="pc"><div class="top"><h3>${a[0]}</h3><span class="yr">${a[1]}</span></div><p>${a[2]}</p></article>`).join("");
 
 /* ================= boot ================= */
-mNew();bDraw();bRoom();gReset();cRender();yRender();
+
+/* ================= 6. Monte Carlo ================= */
+const MCES=document.documentElement.lang==="es";const mcf=(n,d=0)=>n.toLocaleString(MCES?"es-ES":"en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const MCT={"leg": ["walk", "wait", "ride", "traffic"], "bell": "bell", "last": "Last morning", "late": "late", "ontime": "on time", "min": "min"};
+const PI={n:0,inn:0,pts:[],hist:[],auto:false};
+function pThrow(k){for(let i=0;i<k;i++){const x=Math.random(),y=Math.random(),ins=x*x+y*y<=1;PI.n++;if(ins)PI.inn++;PI.pts.push([x,y,ins]);const s=Math.max(1,Math.floor(PI.n/300));if(PI.n%s===0)PI.hist.push([PI.n,4*PI.inn/PI.n])}if(PI.pts.length>5000)PI.pts.splice(0,PI.pts.length-5000);pRender()}
+function pRender(){const acc=css("--accent"),hot=css("--hot"),line=css("--line"),muted=css("--muted"),gold=css("--gold"),mono=css("--mono");
+  $("#pN").textContent=mcf(PI.n);$("#pIn").textContent=PI.n?mcf(PI.inn):"–";$("#pEst").textContent=PI.n?mcf(4*PI.inn/PI.n,4):"–";
+  let{c,W,H}=setupCanvas($("#pCv"));const s=Math.min(W-24,H-24),ox=(W-s)/2,oy=(H+s)/2;
+  c.strokeStyle=line;c.lineWidth=1.5;c.strokeRect(ox,oy-s,s,s);c.fillStyle="color-mix(in srgb,"+acc+" 10%,transparent)";c.beginPath();c.moveTo(ox,oy);c.arc(ox,oy,s,-Math.PI/2,0);c.closePath();c.fill();c.strokeStyle=acc;c.beginPath();c.arc(ox,oy,s,-Math.PI/2,0);c.stroke();c.lineWidth=1;
+  const r=PI.pts.length>2000?1.6:PI.pts.length>300?2.2:3.2;PI.pts.forEach(([x,y,ins])=>{c.fillStyle=ins?acc:hot;c.beginPath();c.arc(ox+x*s,oy-y*s,r,0,7);c.fill()});
+  ({c,W,H}=setupCanvas($("#pCv2")));const L=44,R=W-26,T=10,B=H-22,N=Math.max(100,PI.n),X=n=>L+(R-L)*Math.log10(n)/Math.log10(N),lo=2.6,hi=3.7,Y=v=>B-(B-T)*(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo);
+  c.font="11px "+mono;c.fillStyle=muted;c.textAlign="right";c.textBaseline="middle";c.fillText("π",L-8,Y(Math.PI));c.fillText("2.75".replace(".",MCES?",":"."),L-8,Y(2.75));c.fillText("3.5".replace(".",MCES?",":"."),L-8,Y(3.5));
+  c.textAlign="center";c.textBaseline="alphabetic";[1,10,100,1e3,1e4,1e5,1e6].filter(v=>v<=N).forEach(v=>c.fillText(mcf(v),X(v),H-6));
+  c.strokeStyle=gold;c.setLineDash([4,4]);c.beginPath();c.moveTo(L,Y(Math.PI));c.lineTo(R,Y(Math.PI));c.stroke();c.setLineDash([]);
+  if(PI.hist.length){c.strokeStyle=acc;c.lineWidth=2;c.beginPath();PI.hist.forEach(([n,v],i)=>{i?c.lineTo(X(n),Y(v)):c.moveTo(X(n),Y(v))});c.stroke();c.lineWidth=1}}
+function pLoop(){if(!PI.auto)return;pThrow(40);requestAnimationFrame(pLoop)}
+$("#p1").onclick=()=>pThrow(1);$("#p100").onclick=()=>pThrow(100);$("#p10k").onclick=()=>pThrow(10000);
+$("#pAuto").onclick=e=>{PI.auto=!PI.auto;e.target.textContent=PI.auto?e.target.dataset.s:e.target.dataset.a;if(PI.auto)pLoop()};
+$("#pReset").onclick=()=>{Object.assign(PI,{n:0,inn:0,pts:[],hist:[]});pRender()};
+
+const TR={runs:[],last:null};
+function tOne(){const walk=5+Math.random()*3,wait=Math.random()*12,ride=15+(Math.random()+Math.random()+Math.random())/3*10,traffic=Math.random()<.1?5+Math.random()*10:0;return[walk,wait,ride,traffic]}
+function tSim(k){for(let i=0;i<k;i++){const p=tOne();TR.runs.push(p[0]+p[1]+p[2]+p[3]);TR.last=p}tRender()}
+function tRender(){const leave=+$("#tLeave").value;$("#tLeaveV").textContent=leave+" "+MCT.min;const n=TR.runs.length;let late=0,sum=0;TR.runs.forEach(v=>{sum+=v;if(v>leave)late++});
+  $("#tN").textContent=mcf(n);$("#tLate").textContent=n?mcf(late/n*100,1)+"%":"–";$("#tAvg").textContent=n?mcf(sum/n,1)+" "+MCT.min:"–";
+  const acc=css("--accent"),hot=css("--hot"),line=css("--line"),muted=css("--muted"),gold=css("--gold"),ink=css("--ink"),mono=css("--mono"),good=css("--good");
+  const{c,W,H}=setupCanvas($("#tCv"));const L=28,R=W-28,top=64,B=H-24,lo=20,hi=60,X=v=>L+(R-L)*(v-lo)/(hi-lo);
+  const bins=Array(hi-lo).fill(0);TR.runs.forEach(v=>{const b=Math.floor(v)-lo;if(b>=0&&b<bins.length)bins[b]++;else if(b>=bins.length)bins[bins.length-1]++});const mx=Math.max(1,...bins);
+  bins.forEach((k,i)=>{const x=X(lo+i),w=X(lo+i+1)-x-1,h=(B-top)*k/mx;c.fillStyle=lo+i>=leave?hot:acc;c.fillRect(x,B-h,w,h)});
+  c.strokeStyle=line;c.beginPath();c.moveTo(L,B);c.lineTo(R,B);c.stroke();c.font="11px "+mono;c.fillStyle=muted;c.textAlign="center";for(let v=20;v<=60;v+=10)c.fillText(v+" "+MCT.min,X(v),H-6);
+  c.strokeStyle=ink;c.setLineDash([4,4]);c.beginPath();c.moveTo(X(leave),top-6);c.lineTo(X(leave),B);c.stroke();c.setLineDash([]);c.fillStyle=ink;c.fillText("🔔 "+MCT.bell,X(leave),top-10);
+  if(TR.last){const cols=[good,gold,acc,hot];let x=X(lo),y=14;c.textAlign="left";c.fillStyle=muted;const tot=TR.last.reduce((a,b)=>a+b,0);c.fillText(MCT.last+": "+mcf(tot,1)+" "+MCT.min+" · "+(tot>leave?MCT.late:MCT.ontime),L,y+4);
+    let xx=L;TR.last.forEach((v,i)=>{if(!v)return;const w=(R-L)*v/60;c.fillStyle=cols[i];c.fillRect(xx,y+12,Math.max(w-1,1),12);if(w>40){c.fillStyle="#fff";c.fillText(MCT.leg[i],xx+4,y+22)}xx+=w})}}
+$("#tLeave").oninput=tRender;$("#t1").onclick=()=>tSim(1);$("#t10k").onclick=()=>tSim(10000);$("#tReset").onclick=()=>{TR.runs=[];TR.last=null;tRender()};
+
+mNew();bDraw();bRoom();gReset();cRender();yRender();pRender();tRender();
 new IntersectionObserver(es=>{G.vis=es[0].isIntersecting}).observe($("#gCv"));
-let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{bDraw();gDraw();cRender();yRender()},120)});
-addEventListener("themechange",()=>{bDraw();gDraw();cRender();yRender()});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{bDraw();gDraw();cRender();yRender();pRender();tRender()},120)});
+addEventListener("themechange",()=>{bDraw();gDraw();cRender();yRender();pRender();tRender()});
 </script>
 </body>
 </html>
